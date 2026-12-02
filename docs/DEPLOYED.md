@@ -1,11 +1,18 @@
 # SmartSpace (com.kreativekoala.smartspace) Play releases
 
-## Merged, not released (next: 1.1.4, versionCode 13)
-
-- Android 8 and 9 no longer crash on Downloads. `MediaStore.Downloads` exists from Android 10, so the Downloads chip and card are hidden below it and the scan returns nothing there. Affects 1.1.3 and earlier.
-- Checks: Android 9 emulator, debug build: before, opening Downloads closed the app with `NoClassDefFoundError: android/provider/MediaStore$Downloads`; after, neither entry point is shown, APK Files opens, no crash. Unit tests 27 pass; `:app:compileReleaseKotlin`; `lintDebug` still fails with 18 `UnsafeOptInUsageError` in `VideoCompressionService.kt` (compile-time opt-in markers, not runtime faults; unchanged). Android 8 was not run on an emulator (Robolectric only, SDK 26). The release AAB was not built.
+## 1.1.4 (13), 2026-12-02, production at 20%
+- Built from origin/main 49f1c55132e655db37c85cca4465af2c441092e7 (#24, version bump only on top of #22; tag play/1.1.4-13), `android/`, `:app:bundleRelease`, unminified, jarsigner verified.
+- AAB sha256 bca1a2a84f7a739b90c2a0129986382f20793da06b3bdefc2dd5cb8f799f5f45. versionCode 13, targetSdk 36, minSdk 26. Manifest permissions are the same as 1.1.3 (source unchanged apart from #22 and the version bump).
+- Content (#22): Android 8 and 9 no longer crash on Downloads. `MediaStore.Downloads` exists from Android 10, so the Downloads chip and card are hidden below it and the scan returns nothing there. Affects 1.1.3 and earlier.
+- Unit tests: 27 tests, 0 failures (includes `DownloadCleanupServiceTest`, Robolectric SDK 26, 28 and 29). The shipped dex of `DownloadCleanupService.scan` contains the `Build.VERSION.SDK_INT` guard.
+- Earlier check on the debug build (Android 9 emulator): before the fix, opening Downloads closed the app with `NoClassDefFoundError: android/provider/MediaStore$Downloads`; after, neither entry point is shown, APK Files opens, no crash. `lintDebug` still fails with 18 `UnsafeOptInUsageError` in `VideoCompressionService.kt` (unchanged).
+- NOT verified on this release AAB: any device or emulator run. The Pixel carries a debug-signed build, so the upload-signed AAB cannot be installed over it without an uninstall, and no Android 8/9 emulator exists locally. Android 8 was never run on an emulator.
+- Track after commit (2026-12-02 about 20:05Z): production 1.1.4 [13] inProgress 0.2; 1.1.2 [11] completed; beta, alpha and internal moved to 13. Release note (en-US only, as before): "Fixed a crash on Android 8 and 9 when opening Downloads cleanup. Downloads cleanup is now offered on Android 10 and later."
+- Rollback: halt the rollout, or re-upload versionCode 11 as the completed release via the Play API.
 
 ## 1.1.3 (12), 2026-11-25, production at 20%
+- Halted on production at 50% on 2026-12-02 at 20:04Z (owner decision, in their words: "Halt 1.1.3, then stage 1.1.4"; the usual rule of never halting a release was lifted for this release only). Reason: 1.1.3 and earlier crash on Android 8 and 9 when opening Downloads (see 1.1.4). Play accepts only one staged release per track and rejected a halted plus an inProgress release together ("Too many staged releases"), so 1.1.4 was committed about a minute later and replaced 1.1.3 on the production track. Users who already have 1.1.3 keep it; Play updates them to 1.1.4 as that rollout widens. 1.1.3 was never at 100%.
+- The release engine on the Mac mini keeps `blocked_versions` SmartSpace vc12; vc13 is not affected.
 - Built from origin/main 0e2e3478b95ae00222e6a241f5c913b9c11d22c3 (#20, version bump only on top of #19; tag play/1.1.3-12), `android/`, `:app:bundleRelease`, unminified, jarsigner verified.
 - AAB sha256 606402ef82d937a5d7df4d14c75fabaeefcfd9fa94e27664a4926b754cde7527. targetSdk 36, Play Billing 8.0.0, no permission added compared with the Play-generated APK of 11.
 - Unit tests: 24 pass. `lintDebug` FAILS with 19 errors, all in files unchanged since 1.1.2: 18 `UnsafeOptInUsageError` in `VideoCompressionService.kt` and 1 `NewApi` in `DownloadCleanupService.kt` line 64 (`MediaStore.Downloads` needs API 29, minSdk is 26: that path would fail on Android 8 and 9). Not fixed.
