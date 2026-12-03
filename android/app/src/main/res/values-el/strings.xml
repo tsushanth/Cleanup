@@ -197,6 +197,9 @@
     <string name="videos_n_selected">%d επιλεγμένα</string>
     <string name="videos_scanning">Σάρωση βίντεο…</string>
     <string name="videos_compressing_title">Συμπίεση βίντεο</string>
+    <string name="videos_compress_done_title">Η συμπίεση ολοκληρώθηκε</string>
+    <string name="videos_compress_saved">Μικρότερα αντίγραφα που αποθηκεύτηκαν στο Movies/SmartSpace: %1$d (%2$s μικρότερα από τα πρωτότυπα). Τα πρωτότυπα δεν άλλαξαν. Διαγράψτε τα για να ελευθερώσετε χώρο.</string>
+    <string name="videos_compress_not_saved">Δεν αποθηκεύτηκαν: %1$d. Το βίντεο δεν μπόρεσε να μικρύνει ή η συμπίεση απέτυχε.</string>
 
     <string name="downloads_title">Λήψεις</string>
     <string name="downloads_deselect">Αποεπιλογή</string>

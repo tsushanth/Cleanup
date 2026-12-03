@@ -197,6 +197,9 @@
     <string name="videos_n_selected">%d kijelölve</string>
     <string name="videos_scanning">Videók vizsgálata…</string>
     <string name="videos_compressing_title">Videó tömörítése</string>
+    <string name="videos_compress_done_title">A tömörítés befejeződött</string>
+    <string name="videos_compress_saved">A Movies/SmartSpace mappába mentett kisebb másolatok: %1$d (%2$s-tal kisebbek az eredetieknél). Az eredeti fájlok nem változtak. Törölje őket a hely felszabadításához.</string>
+    <string name="videos_compress_not_saved">Nem mentve: %1$d. A videót nem sikerült kisebbre tömöríteni, vagy a tömörítés meghiúsult.</string>
 
     <string name="downloads_title">Letöltések</string>
     <string name="downloads_deselect">Kijelölés törlése</string>

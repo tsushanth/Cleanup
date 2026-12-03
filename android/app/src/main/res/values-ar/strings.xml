@@ -205,6 +205,9 @@
     <string name="videos_n_selected">%d محدد</string>
     <string name="videos_scanning">جارٍ فحص الفيديوهات…</string>
     <string name="videos_compressing_title">جارٍ ضغط الفيديو</string>
+    <string name="videos_compress_done_title">انتهى الضغط</string>
+    <string name="videos_compress_saved">النسخ الأصغر المحفوظة في Movies/SmartSpace: %1$d (أصغر من الأصل بمقدار %2$s). لم يتم تغيير الملفات الأصلية. احذفها لتوفير مساحة.</string>
+    <string name="videos_compress_not_saved">لم يتم الحفظ: %1$d. تعذر تصغير الفيديو أو فشل الضغط.</string>
 
     <!-- ==================== DOWNLOADS SCREEN ==================== -->
     <string name="downloads_title">التنزيلات</string>

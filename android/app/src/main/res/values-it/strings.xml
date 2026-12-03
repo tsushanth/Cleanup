@@ -189,6 +189,9 @@
     <string name="videos_n_selected">%d selezionati</string>
     <string name="videos_scanning">Scansione video\u2026</string>
     <string name="videos_compressing_title">Compressione video</string>
+    <string name="videos_compress_done_title">Compressione completata</string>
+    <string name="videos_compress_saved">Copie più piccole salvate in Movies/SmartSpace: %1$d (%2$s in meno rispetto agli originali). Gli originali non sono stati modificati. Eliminali per liberare spazio.</string>
+    <string name="videos_compress_not_saved">Non salvati: %1$d. Non è stato possibile ridurre il video o la compressione non è riuscita.</string>
     <string name="downloads_title">Download</string>
     <string name="downloads_deselect">Deseleziona</string>
     <string name="downloads_scanning">Scansione cartella download\u2026</string>

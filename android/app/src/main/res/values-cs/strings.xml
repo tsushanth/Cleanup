@@ -196,6 +196,9 @@
     <string name="videos_n_selected">Vybráno: %d</string>
     <string name="videos_scanning">Skenování videí…</string>
     <string name="videos_compressing_title">Komprimace videa</string>
+    <string name="videos_compress_done_title">Komprese dokončena</string>
+    <string name="videos_compress_saved">Menší kopie uložené do Movies/SmartSpace: %1$d (o %2$s menší než originály). Originály zůstaly beze změny. Jejich smazáním uvolníte místo.</string>
+    <string name="videos_compress_not_saved">Neuloženo: %1$d. Video se nepodařilo zmenšit nebo komprese selhala.</string>
 
     <string name="downloads_title">Stažené</string>
     <string name="downloads_deselect">Zrušit výběr</string>

@@ -205,6 +205,9 @@
     <string name="videos_n_selected">%d napili</string>
     <string name="videos_scanning">Nag-i-scan ng mga video…</string>
     <string name="videos_compressing_title">Nag-co-compress ng Video</string>
+    <string name="videos_compress_done_title">Tapos na ang pag-compress</string>
+    <string name="videos_compress_saved">Mas maliliit na kopyang na-save sa Movies/SmartSpace: %1$d (%2$s na mas maliit kaysa sa orihinal). Hindi binago ang mga orihinal. Burahin ang mga ito para magkaroon ng espasyo.</string>
+    <string name="videos_compress_not_saved">Hindi na-save: %1$d. Hindi mapaliit ang video o nabigo ang pag-compress.</string>
 
     <!-- ==================== DOWNLOADS SCREEN ==================== -->
     <string name="downloads_title">Mga Download</string>

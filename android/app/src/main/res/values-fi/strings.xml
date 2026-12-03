@@ -197,6 +197,9 @@
     <string name="videos_n_selected">%d valittu</string>
     <string name="videos_scanning">Skannataan videoita…</string>
     <string name="videos_compressing_title">Pakataan videota</string>
+    <string name="videos_compress_done_title">Pakkaus valmis</string>
+    <string name="videos_compress_saved">Pienemmät kopiot tallennettu kansioon Movies/SmartSpace: %1$d (%2$s alkuperäisiä pienemmät). Alkuperäisiä ei muutettu. Poista ne vapauttaaksesi tilaa.</string>
+    <string name="videos_compress_not_saved">Ei tallennettu: %1$d. Videota ei voitu pienentää tai pakkaus epäonnistui.</string>
 
     <string name="downloads_title">Lataukset</string>
     <string name="downloads_deselect">Poista valinta</string>

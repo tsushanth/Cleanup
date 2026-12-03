@@ -74,8 +74,8 @@ fun SettingsScreen(
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.padding(vertical = 8.dp))
             }
-            item { SettingsRow(stringResource(R.string.settings_privacy_policy), Icons.Default.PrivacyTip) { } }
-            item { SettingsRow(stringResource(R.string.settings_terms), Icons.Default.Description) { } }
+            item { SettingsRow(stringResource(R.string.settings_privacy_policy), Icons.Default.PrivacyTip) { LegalLinks.open(context, LegalLinks.PRIVACY) } }
+            item { SettingsRow(stringResource(R.string.settings_terms), Icons.Default.Description) { LegalLinks.open(context, LegalLinks.TERMS) } }
             item { SettingsRow(stringResource(R.string.settings_rate_us), Icons.Default.ThumbUp) { RatingKit.openStorePage(context) } }
             item {
                 Text(
