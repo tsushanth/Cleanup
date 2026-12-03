@@ -5,6 +5,7 @@ import com.kreativekoala.cleanup.R
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kreativekoala.cleanup.domain.service.DownloadCleanupService
+import com.kreativekoala.cleanup.util.CleanupMoments
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -85,6 +86,7 @@ class DownloadCleanupViewModel @Inject constructor(
             _uiState.update { it.copy(isDeleting = true) }
             val count = downloadCleanupService.deleteFiles(filesToDelete)
             _uiState.update { it.copy(isDeleting = false, deletedCount = count, selectedFiles = emptySet()) }
+            if (filesToDelete.isNotEmpty()) CleanupMoments.report(count)
             scan()
         }
     }

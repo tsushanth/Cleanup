@@ -13,6 +13,7 @@ import com.kreativekoala.cleanup.domain.service.MediaAccessHelper
 import com.kreativekoala.cleanup.domain.service.PhotoAnalysisService
 import com.kreativekoala.cleanup.domain.service.ScanResultsCache
 import com.kreativekoala.cleanup.util.ByteFormatter
+import com.kreativekoala.cleanup.util.CleanupMoments
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -332,7 +333,8 @@ class PhotosCleanupViewModel @Inject constructor(
             val assetsToDelete = getSelectedPhotoAssets()
             if (assetsToDelete.isEmpty()) return@launch
 
-            val pendingIntent = photoAnalysisService.createDeleteRequest(assetsToDelete)
+            val request = photoAnalysisService.createDeleteRequest(assetsToDelete)
+            val pendingIntent = request.pendingIntent
 
             if (pendingIntent != null) {
                 // API 30+: Need to launch the system consent dialog
@@ -344,18 +346,20 @@ class PhotosCleanupViewModel @Inject constructor(
                 }
             } else {
                 // Deleted directly (SAF or API 29-)
-                onDeleteCompleted()
+                onDeleteCompleted(request.removed)
             }
         }
     }
 
-    fun onDeleteCompleted() {
+    /** [removed] is given when the files were deleted directly; after the system consent dialog the whole selection went. */
+    fun onDeleteCompleted(removed: Int? = null) {
         if (pendingDeleteCount > 0) {
             paywallCoordinator.recordUsage(pendingDeleteCount)
             pendingDeleteCount = 0
         }
 
         val deletedIds = _uiState.value.selectedAssets
+        CleanupMoments.report(removed ?: deletedIds.size)
 
         // Remove deleted items from current state instead of rescanning
         loadedPhotos = loadedPhotos.filter { it.id !in deletedIds }

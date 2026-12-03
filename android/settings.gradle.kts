@@ -22,3 +22,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "Cleanup"
 include(":app")
+
+include(":ratingkit")
+project(":ratingkit").projectDir = file("/Users/sushanthtiruvaipati/Documents/GitHub/RatingKit-Android/ratingkit")

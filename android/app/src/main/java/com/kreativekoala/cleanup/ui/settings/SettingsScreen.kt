@@ -10,9 +10,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.kreativekoala.cleanup.R
+import com.kreativekoala.ratingkit.RatingKit
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -24,6 +26,7 @@ fun SettingsScreen(
     onNavigateToWidgets: () -> Unit = {},
     onNavigateToLogin: () -> Unit = {}
 ) {
+    val context = LocalContext.current
     Scaffold(
         topBar = {
             TopAppBar(title = { Text(stringResource(R.string.settings_title)) })
@@ -73,7 +76,7 @@ fun SettingsScreen(
             }
             item { SettingsRow(stringResource(R.string.settings_privacy_policy), Icons.Default.PrivacyTip) { } }
             item { SettingsRow(stringResource(R.string.settings_terms), Icons.Default.Description) { } }
-            item { SettingsRow(stringResource(R.string.settings_rate_us), Icons.Default.ThumbUp) { } }
+            item { SettingsRow(stringResource(R.string.settings_rate_us), Icons.Default.ThumbUp) { RatingKit.openStorePage(context) } }
             item {
                 Text(
                     stringResource(R.string.settings_version),

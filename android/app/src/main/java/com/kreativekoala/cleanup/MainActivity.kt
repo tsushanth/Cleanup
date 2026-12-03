@@ -1,5 +1,6 @@
 package com.kreativekoala.cleanup
 
+import android.app.Activity
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -11,13 +12,19 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
@@ -25,7 +32,10 @@ import com.kreativekoala.cleanup.navigation.BottomNavItem
 import com.kreativekoala.cleanup.navigation.CleanupNavGraph
 import com.kreativekoala.cleanup.navigation.Screen
 import com.kreativekoala.cleanup.ui.theme.CleanupTheme
+import com.kreativekoala.cleanup.util.CleanupMoments
+import com.kreativekoala.ratingkit.RatingKit
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.delay
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
@@ -34,10 +44,13 @@ class MainActivity : AppCompatActivity() {
         installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        // Records the first-open date only; it never asks. Not repeated on a recreate.
+        if (savedInstanceState == null) RatingKit.trackAppOpen(this)
 
         setContent {
             CleanupTheme {
                 CleanupApp()
+                AskForReviewAfterCleanup()
             }
         }
     }
@@ -92,6 +105,24 @@ private fun CleanupApp() {
             },
             modifier = Modifier.padding(innerPadding)
         )
+    }
+}
+
+/**
+ * A finished cleanup is the app's success moment. It is counted about 1.5 s after the result shows, while the app is in
+ * front. This sits at app level so that leaving the cleanup screen straight away does not lose it.
+ */
+@Composable
+private fun AskForReviewAfterCleanup() {
+    val activity = LocalContext.current as? Activity
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val pending by CleanupMoments.pending.collectAsState()
+    LaunchedEffect(pending, lifecycle) {
+        if (!pending) return@LaunchedEffect
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            delay(1_500)
+            if (CleanupMoments.consume()) RatingKit.trackAction(activity)
+        }
     }
 }
 
