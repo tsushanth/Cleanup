@@ -1,5 +1,16 @@
 # SmartSpace (com.kreativekoala.smartspace) Play releases
 
+## 1.1.5 (14), 2026-12-03, internal track; queued for the release engine
+- Built from origin/main 59075f51837017a36cddda7cf5bcb13617fdc4bd (#26; tag play/1.1.5-14), `android/`, `:app:bundleRelease`, unminified, jarsigner verified.
+- AAB sha256 e892f6dc1e9b87a47378564a955f11963480d255eacbc2c4d9dcec4b8ac0a8a6. versionCode 14, targetSdk 36, minSdk 26. No manifest or permission change in this release.
+- Content: the in-app review ask works (it was never called) through the shared RatingKit library (master c7509a0) with default thresholds (2 successful cleanups, 2 days since first open, 3 asks, 60/120 days). The Rate Us row opens the store listing. Review events go to the device log (`adb logcat -s RatingEvents`); the app has no analytics service.
+- Unit tests: 29 tests, 0 failures.
+- Emulator (Android 14, no Play Store, debug build): deleting a screenshot gave rating_moment then blocked too_early; with the first-open date aged 3 days the next delete gave rating_eligible then rating_request_failed (no Play Store on the image). Rate Us opened the Play URL.
+- Pixel 9 Pro: this AAB, re-signed with the debug key by bundletool, installed in place over the debug 1.1.1 (10) build (data kept): cold start, Home, Photos, Settings; Rate Us opened the SmartSpace listing in Play; 0 FATAL or ANR. No delete action was run on the phone. The review card itself was not seen anywhere.
+- Track after commit (read back via the Play API): internal 14. Production unchanged (13 at 20%, 11 completed); beta and alpha stay on 13.
+- Release engine: queued in tsushanth/release-approvals; it goes to production at 20% after 1.1.4 (13) is completed.
+- Rollback: remove the queue entry (or `touch ~/.release-approvals/STOP-smartspace` on the mini) before it is staged.
+
 ## 1.1.4 (13), 2026-12-02, production at 20%
 - Built from origin/main 49f1c55132e655db37c85cca4465af2c441092e7 (#24, version bump only on top of #22; tag play/1.1.4-13), `android/`, `:app:bundleRelease`, unminified, jarsigner verified.
 - AAB sha256 bca1a2a84f7a739b90c2a0129986382f20793da06b3bdefc2dd5cb8f799f5f45. versionCode 13, targetSdk 36, minSdk 26. Manifest permissions are the same as 1.1.3 (source unchanged apart from #22 and the version bump).
