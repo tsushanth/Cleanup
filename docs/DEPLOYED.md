@@ -1,5 +1,19 @@
 # SmartSpace (com.kreativekoala.smartspace) Play releases
 
+## 1.1.6 (15), 2026-12-03, internal track; queued for the release engine behind 1.1.5
+- Built from origin/main 029fec1f3399f151814fe81466eb07de493c34a0 (#28; tag play/1.1.6-15), `android/`, `:app:bundleRelease`, unminified, jarsigner verified. RatingKit-Android c7509a0.
+- AAB sha256 d3c5cf87e0f2f9c528c636059363762859bad94c92072058e85924ba42c52906. versionCode 15, targetSdk 36, minSdk 26. No manifest, permission or listing change. No release note sent.
+- Video compression: before this build it saved nothing (the output was deleted), counted a free use anyway, and did not compress H.264 input (the stream was copied unchanged). Now it re-encodes, saves a copy that is at least 10% smaller as a new file in Movies/SmartSpace, counts one use per saved copy, and shows a result dialog. Originals are only read. The size estimates match the quality labels. The Compress tab is hidden on Android 8 and 9 (saving there would need a new permission).
+- Privacy Policy and Terms of Service rows open https://kreativekoala.llc/privacy and https://kreativekoala.llc/terms.
+- Unit tests: 36 tests, 0 failures. `lintDebug` passes.
+- Reproduced first on the unchanged 1.1.5 tree (Android 14 emulator, debug): 50,061,314 byte input, 50,057,358 byte output captured before the app deleted it, nothing in the media library, free-usage count up by one, original unchanged.
+- Emulator after the fix (debug): 47.7 MB to 23.8 MB at Medium and 14.2 MB at Low; a rotated portrait clip keeps its orientation; a low-bitrate clip and a corrupt file were not saved and not counted; repeating a video adds "(1)"; leaving the screen mid-run left no file and no count; SHA-256 of the originals unchanged; both legal rows open their pages.
+- Emulator, this AAB re-signed with the debug key: one portrait clip compressed and saved, originals unchanged, both legal rows open, 0 FATAL.
+- Not run on any physical device, or on Android 8 or 9. HDR and 4K sources were not tried.
+- Track after commit (2026-12-03T19:24Z, read back via the Play API): internal 15 inProgress 0.99 next to 14 completed (Play allows one completed release per track, and 14 has to stay completed there for its queue entry). Production, beta and alpha unchanged.
+- Release engine: queued in tsushanth/release-approvals; it goes to production at 20% after 1.1.5 (14) is completed.
+- Rollback: remove this queue entry before it is staged. 1.1.6 contains all of 1.1.5, so removing only the 1.1.5 entry would let 1.1.6 go next; `touch ~/.release-approvals/STOP-smartspace` on the mini pauses the whole app.
+
 ## 1.1.5 (14), 2026-12-03, internal track; queued for the release engine
 - Built from origin/main 59075f51837017a36cddda7cf5bcb13617fdc4bd (#26; tag play/1.1.5-14), `android/`, `:app:bundleRelease`, unminified, jarsigner verified.
 - AAB sha256 e892f6dc1e9b87a47378564a955f11963480d255eacbc2c4d9dcec4b8ac0a8a6. versionCode 14, targetSdk 36, minSdk 26. No manifest or permission change in this release.
