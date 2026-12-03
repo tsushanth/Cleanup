@@ -205,6 +205,9 @@
     <string name="videos_n_selected">%d\uac1c \uc120\ud0dd\ub428</string>
     <string name="videos_scanning">\ub3d9\uc601\uc0c1 \uc2a4\uccea \uc911\u2026</string>
     <string name="videos_compressing_title">\ub3d9\uc601\uc0c1 \uc555\ucd95 \uc911</string>
+    <string name="videos_compress_done_title">압축 완료</string>
+    <string name="videos_compress_saved">Movies/SmartSpace에 저장한 작은 사본: %1$d (원본보다 %2$s 작음). 원본은 변경되지 않았습니다. 공간을 확보하려면 원본을 삭제하세요.</string>
+    <string name="videos_compress_not_saved">저장되지 않음: %1$d. 동영상을 더 작게 만들 수 없거나 압축에 실패했습니다.</string>
 
     <!-- ==================== DOWNLOADS SCREEN ==================== -->
     <string name="downloads_title">\ub2e4\uc6b4\ub85c\ub4dc</string>

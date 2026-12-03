@@ -2,6 +2,7 @@ package com.kreativekoala.cleanup.ui.videos
 
 import android.app.PendingIntent
 import android.net.Uri
+import android.os.Build
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kreativekoala.cleanup.billing.PaywallCoordinator
@@ -9,10 +10,12 @@ import com.kreativekoala.cleanup.billing.PaywallContext
 import com.kreativekoala.cleanup.data.model.CompressionQuality
 import com.kreativekoala.cleanup.data.model.PhotoAsset
 import com.kreativekoala.cleanup.data.model.VideoAsset
+import com.kreativekoala.cleanup.domain.service.CompressionSummary
 import com.kreativekoala.cleanup.domain.service.MediaAccessHelper
 import com.kreativekoala.cleanup.domain.service.PhotoAnalysisService
 import com.kreativekoala.cleanup.domain.service.ScanResultsCache
 import com.kreativekoala.cleanup.domain.service.VideoCompressionService
+import com.kreativekoala.cleanup.domain.service.runCompressionBatch
 import com.kreativekoala.cleanup.util.ByteFormatter
 import com.kreativekoala.cleanup.util.CleanupMoments
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -44,6 +47,7 @@ class VideosCleanupViewModel @Inject constructor(
         val isCompressing: Boolean = false,
         val compressionProgress: Float = 0f,
         val currentCompressionVideo: String = "",
+        val compressionSummary: CompressionSummary? = null,
         val selectedQuality: CompressionQuality = CompressionQuality.MEDIUM,
         val showPaywall: Boolean = false,
         val hasMediaAccess: Boolean = false
@@ -294,8 +298,17 @@ class VideosCleanupViewModel @Inject constructor(
         return ByteFormatter.format(compressed)
     }
 
+    /** Saving the copy without a new storage permission needs the Android 10 media store. */
+    val canCompress: Boolean get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
+
+    fun dismissCompressionSummary() {
+        _uiState.update { it.copy(compressionSummary = null) }
+    }
+
     fun compressSelected() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return
         val state = _uiState.value
+        if (state.isCompressing) return
         val selected = state.videosToCompress.filter { it.id in state.selectedCompressionIds }
         if (selected.isEmpty()) return
 
@@ -310,32 +323,35 @@ class VideosCleanupViewModel @Inject constructor(
             return
         }
 
+        _uiState.update { it.copy(isCompressing = true, compressionProgress = 0f) }
         viewModelScope.launch {
-            _uiState.update { it.copy(isCompressing = true, compressionProgress = 0f) }
-
-            for ((index, video) in selected.withIndex()) {
-                _uiState.update {
-                    it.copy(
-                        currentCompressionVideo = "Video ${index + 1} of ${selected.size}",
-                        compressionProgress = 0f
-                    )
-                }
-
-                videoCompressionService.compressVideo(
-                    video = video,
-                    quality = state.selectedQuality,
-                    onProgress = { progress ->
-                        _uiState.update { it.copy(compressionProgress = progress) }
+            val summary = runCompressionBatch(
+                videos = selected,
+                compressAndSave = { index, video ->
+                    _uiState.update {
+                        it.copy(
+                            currentCompressionVideo = "Video ${index + 1} of ${selected.size}",
+                            compressionProgress = 0f
+                        )
                     }
-                )
-            }
+                    videoCompressionService.compressAndSave(
+                        video = video,
+                        quality = state.selectedQuality,
+                        onProgress = { progress ->
+                            _uiState.update { it.copy(compressionProgress = progress) }
+                        }
+                    )
+                },
+                onSaved = { paywallCoordinator.recordUsage(1) }
+            )
 
-            videoCompressionService.cleanupTempFiles()
-            paywallCoordinator.recordUsage(selected.size)
             _uiState.update {
-                it.copy(isCompressing = false, selectedCompressionIds = emptySet())
+                it.copy(isCompressing = false, selectedCompressionIds = emptySet(), compressionSummary = summary)
             }
-            rescan()
+            if (summary.saved > 0) {
+                scanResultsCache.invalidateVideos()
+                rescan()
+            }
         }
     }
 }

@@ -205,6 +205,9 @@
     <string name="videos_n_selected">เลือก %d รายการ</string>
     <string name="videos_scanning">กำลังสแกนวิดีโอ…</string>
     <string name="videos_compressing_title">กำลังบีบอัดวิดีโอ</string>
+    <string name="videos_compress_done_title">บีบอัดเสร็จแล้ว</string>
+    <string name="videos_compress_saved">สำเนาขนาดเล็กลงที่บันทึกใน Movies/SmartSpace: %1$d (เล็กกว่าต้นฉบับ %2$s) ไฟล์ต้นฉบับไม่ถูกเปลี่ยนแปลง ลบต้นฉบับเพื่อเพิ่มพื้นที่ว่าง</string>
+    <string name="videos_compress_not_saved">ไม่ได้บันทึก: %1$d ไม่สามารถทำให้วิดีโอเล็กลงได้ หรือการบีบอัดล้มเหลว</string>
 
     <!-- ==================== DOWNLOADS SCREEN ==================== -->
     <string name="downloads_title">ดาวน์โหลด</string>

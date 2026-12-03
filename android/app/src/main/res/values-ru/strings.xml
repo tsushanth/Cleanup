@@ -205,6 +205,9 @@
     <string name="videos_n_selected">%d выбрано</string>
     <string name="videos_scanning">Сканирование видео…</string>
     <string name="videos_compressing_title">Сжатие видео</string>
+    <string name="videos_compress_done_title">Сжатие завершено</string>
+    <string name="videos_compress_saved">Уменьшенные копии, сохранённые в Movies/SmartSpace: %1$d (на %2$s меньше оригиналов). Оригиналы не изменены. Удалите их, чтобы освободить место.</string>
+    <string name="videos_compress_not_saved">Не сохранено: %1$d. Видео не удалось уменьшить или сжатие не выполнено.</string>
 
     <!-- ==================== DOWNLOADS SCREEN ==================== -->
     <string name="downloads_title">Загрузки</string>

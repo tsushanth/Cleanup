@@ -205,6 +205,9 @@
     <string name="videos_n_selected">Đã chọn %d</string>
     <string name="videos_scanning">Đang quét video…</string>
     <string name="videos_compressing_title">Đang Nén Video</string>
+    <string name="videos_compress_done_title">Đã nén xong</string>
+    <string name="videos_compress_saved">Bản sao nhỏ hơn đã lưu vào Movies/SmartSpace: %1$d (nhỏ hơn bản gốc %2$s). Bản gốc không bị thay đổi. Hãy xóa bản gốc để giải phóng dung lượng.</string>
+    <string name="videos_compress_not_saved">Không lưu: %1$d. Không thể làm video nhỏ hơn hoặc nén không thành công.</string>
 
     <!-- ==================== DOWNLOADS SCREEN ==================== -->
     <string name="downloads_title">Tải Xuống</string>

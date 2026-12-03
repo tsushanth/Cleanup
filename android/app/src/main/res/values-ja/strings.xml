@@ -205,6 +205,9 @@
     <string name="videos_n_selected">%d \u4ef6\u9078\u629e\u6e08\u307f</string>
     <string name="videos_scanning">\u52d5\u753b\u3092\u30b9\u30ad\u30e3\u30f3\u4e2d\u2026</string>
     <string name="videos_compressing_title">\u52d5\u753b\u3092\u5727\u7e2e\u4e2d</string>
+    <string name="videos_compress_done_title">圧縮が完了しました</string>
+    <string name="videos_compress_saved">Movies/SmartSpace に保存した小さいコピー: %1$d（元より %2$s 小さい）。元の動画は変更されていません。削除すると空き容量が増えます。</string>
+    <string name="videos_compress_not_saved">保存されなかった動画: %1$d。動画を小さくできないか、圧縮に失敗しました。</string>
 
     <!-- ==================== DOWNLOADS SCREEN ==================== -->
     <string name="downloads_title">\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9</string>

@@ -197,6 +197,9 @@
     <string name="videos_n_selected">%d markerade</string>
     <string name="videos_scanning">Skannar videor…</string>
     <string name="videos_compressing_title">Komprimerar video</string>
+    <string name="videos_compress_done_title">Komprimeringen är klar</string>
+    <string name="videos_compress_saved">Mindre kopior sparade i Movies/SmartSpace: %1$d (%2$s mindre än originalen). Originalen har inte ändrats. Radera dem för att frigöra utrymme.</string>
+    <string name="videos_compress_not_saved">Inte sparade: %1$d. Videon kunde inte göras mindre eller så misslyckades komprimeringen.</string>
 
     <string name="downloads_title">Nedladdningar</string>
     <string name="downloads_deselect">Avmarkera</string>

@@ -205,6 +205,9 @@
     <string name="videos_n_selected">已選擇 %d</string>
     <string name="videos_scanning">掃描視頻中…</string>
     <string name="videos_compressing_title">正在壓縮視頻</string>
+    <string name="videos_compress_done_title">壓縮完成</string>
+    <string name="videos_compress_saved">已儲存到 Movies/SmartSpace 的較小副本：%1$d（比原始檔細 %2$s）。原始檔沒有被更改。刪除原始檔即可釋放空間。</string>
+    <string name="videos_compress_not_saved">未儲存：%1$d。影片無法縮細，或壓縮失敗。</string>
 
     <!-- ==================== DOWNLOADS SCREEN ==================== -->
     <string name="downloads_title">下載</string>

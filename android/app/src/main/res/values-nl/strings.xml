@@ -205,6 +205,9 @@
     <string name="videos_n_selected">%d geselecteerd</string>
     <string name="videos_scanning">Video\'s scannen…</string>
     <string name="videos_compressing_title">Video comprimeren</string>
+    <string name="videos_compress_done_title">Compressie voltooid</string>
+    <string name="videos_compress_saved">Kleinere kopieën opgeslagen in Movies/SmartSpace: %1$d (%2$s kleiner dan de originelen). Je originelen zijn niet gewijzigd. Verwijder ze om ruimte vrij te maken.</string>
+    <string name="videos_compress_not_saved">Niet opgeslagen: %1$d. De video kon niet kleiner worden gemaakt of de compressie is mislukt.</string>
 
     <!-- ==================== DOWNLOADS SCREEN ==================== -->
     <string name="downloads_title">Downloads</string>

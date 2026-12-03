@@ -197,6 +197,9 @@
     <string name="videos_n_selected">%d selectate</string>
     <string name="videos_scanning">Se scanează videoclipurile…</string>
     <string name="videos_compressing_title">Se comprimă videoclipul</string>
+    <string name="videos_compress_done_title">Comprimare finalizată</string>
+    <string name="videos_compress_saved">Copii mai mici salvate în Movies/SmartSpace: %1$d (cu %2$s mai mici decât originalele). Originalele nu au fost modificate. Ștergeți-le pentru a elibera spațiu.</string>
+    <string name="videos_compress_not_saved">Nesalvate: %1$d. Videoclipul nu a putut fi micșorat sau comprimarea a eșuat.</string>
 
     <string name="downloads_title">Descărcări</string>
     <string name="downloads_deselect">Deselectează</string>

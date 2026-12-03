@@ -205,6 +205,9 @@
     <string name="videos_n_selected">%d seçildi</string>
     <string name="videos_scanning">Videolar taranıyor…</string>
     <string name="videos_compressing_title">Video Sıkıştırılıyor</string>
+    <string name="videos_compress_done_title">Sıkıştırma tamamlandı</string>
+    <string name="videos_compress_saved">Movies/SmartSpace klasörüne kaydedilen küçük kopyalar: %1$d (orijinallerden %2$s daha küçük). Orijinal dosyalar değiştirilmedi. Yer açmak için onları silin.</string>
+    <string name="videos_compress_not_saved">Kaydedilmedi: %1$d. Video küçültülemedi veya sıkıştırma başarısız oldu.</string>
 
     <!-- ==================== DOWNLOADS SCREEN ==================== -->
     <string name="downloads_title">İndirilenler</string>

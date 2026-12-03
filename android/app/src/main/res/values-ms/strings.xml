@@ -205,6 +205,9 @@
     <string name="videos_n_selected">%d dipilih</string>
     <string name="videos_scanning">Mengimbas video…</string>
     <string name="videos_compressing_title">Memampat Video</string>
+    <string name="videos_compress_done_title">Pemampatan selesai</string>
+    <string name="videos_compress_saved">Salinan lebih kecil disimpan ke Movies/SmartSpace: %1$d (%2$s lebih kecil daripada asal). Fail asal tidak diubah. Padamkannya untuk mengosongkan ruang.</string>
+    <string name="videos_compress_not_saved">Tidak disimpan: %1$d. Video tidak dapat dikecilkan atau pemampatan gagal.</string>
 
     <!-- ==================== DOWNLOADS SCREEN ==================== -->
     <string name="downloads_title">Muat Turun</string>

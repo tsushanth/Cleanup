@@ -189,6 +189,9 @@
     <string name="videos_n_selected">%d \u091a\u0941\u0928\u0947 \u0917\u090f</string>
     <string name="videos_scanning">\u0935\u0940\u0921\u093f\u092f\u094b \u0938\u094d\u0915\u0948\u0928 \u0939\u094b \u0930\u0939\u0947 \u0939\u0948\u0902\u2026</string>
     <string name="videos_compressing_title">\u0935\u0940\u0921\u093f\u092f\u094b \u0915\u0902\u092a\u094d\u0930\u0947\u0938 \u0939\u094b \u0930\u0939\u093e \u0939\u0948</string>
+    <string name="videos_compress_done_title">कंप्रेशन पूरा हुआ</string>
+    <string name="videos_compress_saved">Movies/SmartSpace में सहेजी गई छोटी कॉपी: %1$d (मूल फ़ाइलों से %2$s छोटी)। आपकी मूल फ़ाइलें नहीं बदली गईं। जगह खाली करने के लिए उन्हें हटाएं।</string>
+    <string name="videos_compress_not_saved">सहेजी नहीं गई: %1$d. वीडियो छोटा नहीं हो सका या कंप्रेशन विफल रहा।</string>
     <string name="downloads_title">\u0921\u093e\u0909\u0928\u0932\u094b\u0921</string>
     <string name="downloads_deselect">\u0905\u091a\u092f\u0928\u093f\u0924 \u0915\u0930\u0947\u0902</string>
     <string name="downloads_scanning">\u0921\u093e\u0909\u0928\u0932\u094b\u0921 \u092b\u094b\u0932\u094d\u0921\u0930 \u0938\u094d\u0915\u0948\u0928 \u0939\u094b \u0930\u0939\u093e \u0939\u0948\u2026</string>

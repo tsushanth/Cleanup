@@ -49,10 +49,10 @@ fun VideosCleanupScreen(
     viewModel: VideosCleanupViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
-    var selectedTab by remember { mutableIntStateOf(initialTab) }
-    val tabs = listOf(
+    var selectedTab by remember { mutableIntStateOf(if (viewModel.canCompress) initialTab else 0) }
+    val tabs = listOfNotNull(
         stringResource(R.string.videos_tab_large),
-        stringResource(R.string.videos_tab_compress)
+        stringResource(R.string.videos_tab_compress).takeIf { viewModel.canCompress }
     )
 
     val folderPickerLauncher = rememberLauncherForActivityResult(
@@ -271,6 +271,23 @@ fun VideosCleanupScreen(
             },
             dismissButton = {
                 TextButton(onClick = { viewModel.dismissDeleteConfirmation() }) { Text(stringResource(R.string.cancel)) }
+            }
+        )
+    }
+
+    uiState.compressionSummary?.let { summary ->
+        val lines = listOfNotNull(
+            if (summary.saved > 0) stringResource(
+                R.string.videos_compress_saved, summary.saved, ByteFormatter.format(summary.savedBytes)
+            ) else null,
+            if (summary.notSaved > 0) stringResource(R.string.videos_compress_not_saved, summary.notSaved) else null
+        )
+        AlertDialog(
+            onDismissRequest = { viewModel.dismissCompressionSummary() },
+            title = { Text(stringResource(R.string.videos_compress_done_title)) },
+            text = { Text(lines.joinToString("\n\n")) },
+            confirmButton = {
+                TextButton(onClick = { viewModel.dismissCompressionSummary() }) { Text(stringResource(R.string.ok)) }
             }
         )
     }
