@@ -14,6 +14,7 @@ import com.kreativekoala.cleanup.domain.service.PhotoAnalysisService
 import com.kreativekoala.cleanup.domain.service.ScanResultsCache
 import com.kreativekoala.cleanup.domain.service.VideoCompressionService
 import com.kreativekoala.cleanup.util.ByteFormatter
+import com.kreativekoala.cleanup.util.CleanupMoments
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -220,24 +221,27 @@ class VideosCleanupViewModel @Inject constructor(
             val toDelete = state.largeVideos.filter { it.id in state.selectedVideoIds }
             if (toDelete.isEmpty()) return@launch
 
-            val pendingIntent = photoAnalysisService.createDeleteRequest(toDelete)
+            val request = photoAnalysisService.createDeleteRequest(toDelete)
+            val pendingIntent = request.pendingIntent
             if (pendingIntent != null) {
                 _uiState.update {
                     it.copy(deleteRequestPendingIntent = pendingIntent, showDeleteConfirmation = false)
                 }
             } else {
-                onDeleteCompleted()
+                onDeleteCompleted(request.removed)
             }
         }
     }
 
-    fun onDeleteCompleted() {
+    /** [removed] is given when the files were deleted directly; after the system consent dialog the whole selection went. */
+    fun onDeleteCompleted(removed: Int? = null) {
         if (pendingDeleteCount > 0) {
             paywallCoordinator.recordUsage(pendingDeleteCount)
             pendingDeleteCount = 0
         }
 
         val deletedIds = _uiState.value.selectedVideoIds
+        CleanupMoments.report(removed ?: deletedIds.size)
 
         // Remove deleted items from current state instead of rescanning
         _uiState.update { state ->

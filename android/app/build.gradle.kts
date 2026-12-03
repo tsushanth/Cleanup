@@ -14,8 +14,8 @@ android {
         applicationId = "com.kreativekoala.smartspace"
         minSdk = 26
         targetSdk = 36
-        versionCode = 13
-        versionName = "1.1.4"
+        versionCode = 14
+        versionName = "1.1.5"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -137,8 +137,8 @@ dependencies {
     // Google Sign-In
     implementation(libs.google.signin)
 
-    // Play In-App Review
-    implementation(libs.play.review)
+    // Play In-App Review, through the shared RatingKit library
+    implementation(project(":ratingkit"))
 
     // Splash Screen
     implementation(libs.splashscreen)

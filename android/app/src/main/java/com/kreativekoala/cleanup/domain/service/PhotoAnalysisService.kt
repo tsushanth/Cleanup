@@ -247,11 +247,16 @@ class PhotoAnalysisService @Inject constructor(
     }
 
     /**
-     * Create a delete request for the given photos (API 30+ system consent dialog).
-     * Only works with MediaStore content URIs (not SAF URIs).
-     * Returns null if URIs are SAF-based (use deleteAssets instead).
+     * What [createDeleteRequest] left to do: [pendingIntent] is the system consent dialog to show, or null when the
+     * files were already deleted here, in which case [removed] says how many went.
      */
-    suspend fun createDeleteRequest(assets: List<PhotoAsset>): android.app.PendingIntent? =
+    data class DeleteRequest(val pendingIntent: android.app.PendingIntent?, val removed: Int = 0)
+
+    /**
+     * Create a delete request for the given photos (API 30+ system consent dialog).
+     * The dialog only works with MediaStore content URIs; SAF URIs (and API 29-) are deleted directly.
+     */
+    suspend fun createDeleteRequest(assets: List<PhotoAsset>): DeleteRequest =
         withContext(Dispatchers.IO) {
             val uris = assets.map { it.uri }
 
@@ -262,21 +267,21 @@ class PhotoAnalysisService @Inject constructor(
 
             if (!areMediaStoreUris) {
                 // SAF URIs — delete directly
-                deleteAssets(assets)
-                return@withContext null
+                return@withContext DeleteRequest(null, deleteAssets(assets))
             }
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 // API 30+: System consent dialog
-                MediaStore.createDeleteRequest(contentResolver, uris)
+                DeleteRequest(MediaStore.createDeleteRequest(contentResolver, uris))
             } else {
                 // API 29-: Delete directly
+                var removed = 0
                 for (uri in uris) {
                     try {
-                        contentResolver.delete(uri, null, null)
+                        if (contentResolver.delete(uri, null, null) > 0) removed++
                     } catch (_: SecurityException) {}
                 }
-                null
+                DeleteRequest(null, removed)
             }
         }
 }

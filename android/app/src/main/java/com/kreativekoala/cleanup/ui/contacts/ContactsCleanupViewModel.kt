@@ -7,6 +7,7 @@ import com.kreativekoala.cleanup.billing.PaywallContext
 import com.kreativekoala.cleanup.data.model.ContactItem
 import com.kreativekoala.cleanup.data.model.DuplicateContactGroup
 import com.kreativekoala.cleanup.domain.service.ContactService
+import com.kreativekoala.cleanup.util.CleanupMoments
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -84,7 +85,8 @@ class ContactsCleanupViewModel @Inject constructor(
 
         viewModelScope.launch {
             val primary = group.contacts[primaryIndex]
-            contactService.mergeContacts(group.contacts, primary)
+            val merged = contactService.mergeContacts(group.contacts, primary)
+            CleanupMoments.report(if (merged) 1 else 0)
             paywallCoordinator.recordUsage(1)
             _uiState.update { it.copy(showMergeSheet = false, mergeGroup = null) }
             scan() // Refresh
@@ -103,7 +105,8 @@ class ContactsCleanupViewModel @Inject constructor(
         val toDelete = group.contacts.drop(1) // Keep first, delete rest
 
         viewModelScope.launch {
-            contactService.deleteContacts(toDelete)
+            val deleted = contactService.deleteContacts(toDelete)
+            if (toDelete.isNotEmpty()) CleanupMoments.report(if (deleted) toDelete.size else 0)
             paywallCoordinator.recordUsage(toDelete.size)
             scan() // Refresh
         }
@@ -142,7 +145,8 @@ class ContactsCleanupViewModel @Inject constructor(
         val toDelete = state.incompleteContacts.filter { it.contactId in state.selectedIncomplete }
 
         viewModelScope.launch {
-            contactService.deleteContacts(toDelete)
+            val deleted = contactService.deleteContacts(toDelete)
+            if (toDelete.isNotEmpty()) CleanupMoments.report(if (deleted) toDelete.size else 0)
             _uiState.update { it.copy(selectedIncomplete = emptySet()) }
             scan() // Refresh
         }

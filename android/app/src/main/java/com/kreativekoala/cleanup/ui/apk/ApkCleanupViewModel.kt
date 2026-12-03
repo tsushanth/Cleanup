@@ -3,6 +3,7 @@ package com.kreativekoala.cleanup.ui.apk
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kreativekoala.cleanup.domain.service.ApkCleanupService
+import com.kreativekoala.cleanup.util.CleanupMoments
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -72,6 +73,7 @@ class ApkCleanupViewModel @Inject constructor(
             _uiState.update { it.copy(isDeleting = true) }
             val count = apkCleanupService.deleteApks(filesToDelete)
             _uiState.update { it.copy(isDeleting = false, deletedCount = count, selectedFiles = emptySet()) }
+            if (filesToDelete.isNotEmpty()) CleanupMoments.report(count)
             scan()
         }
     }
