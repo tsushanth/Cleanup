@@ -1,5 +1,8 @@
 # SmartSpace (com.kreativekoala.smartspace) Play releases
 
+## Android 1.1.5 (14) 2026-12-11: production inProgress 20% (staged by the release-approvals engine; 1.1.4 stays completed)
+- Source: origin/main `59075f5`, tag `play/1.1.5-14`. AAB sha256 `e892f6dc1e9b87a47378564a955f11963480d255eacbc2c4d9dcec4b8ac0a8a6`. [ra-staged play/1.1.5-14]
+- Every step of the rollout (time at each fraction, gate results, who changed it) is in the release-approvals ledger on the Mac mini; the earlier entry for this versionCode below records the internal upload and its checks.
 ## 1.1.6 (15), 2026-12-03, internal track; queued for the release engine behind 1.1.5
 - Built from origin/main 029fec1f3399f151814fe81466eb07de493c34a0 (#28; tag play/1.1.6-15), `android/`, `:app:bundleRelease`, unminified, jarsigner verified. RatingKit-Android c7509a0.
 - AAB sha256 d3c5cf87e0f2f9c528c636059363762859bad94c92072058e85924ba42c52906. versionCode 15, targetSdk 36, minSdk 26. No manifest, permission or listing change. No release note sent.
