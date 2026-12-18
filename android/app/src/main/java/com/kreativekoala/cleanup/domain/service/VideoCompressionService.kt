@@ -10,6 +10,7 @@ import android.os.Environment
 import android.provider.DocumentsContract
 import android.provider.MediaStore
 import android.util.Log
+import com.kreativekoala.cleanup.AppFailures
 import androidx.annotation.OptIn
 import androidx.annotation.RequiresApi
 import androidx.media3.common.MediaItem
@@ -111,6 +112,7 @@ class VideoCompressionService @Inject constructor(
             throw e
         } catch (e: Exception) {
             Log.w(TAG, "Compression failed", e)
+            AppFailures.report("Compress video", e)
             failure(video, e.message)
         } finally {
             tempFile.delete()

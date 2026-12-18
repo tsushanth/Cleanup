@@ -26,6 +26,8 @@ class CleanupApplication : Application(), Configuration.Provider {
 
     override fun onCreate() {
         super.onCreate()
+        // Crashes and handled failures (never file names, paths or photo data: see FailureRedactor) go to our own reporter.
+        FailureReporter.init(this, "smartspace-android", "afr_66624d86b91ce77a32d77265d6299279", BuildConfig.VERSION_NAME)
         ByteFormatter.init(this)
         // The app has no analytics service: review events go to the device log only (adb logcat -s RatingEvents).
         RatingKit.setEventListener { Log.i("RatingEvents", "${it.analyticsName} ${it.analyticsParams}") }

@@ -1,5 +1,6 @@
 package com.kreativekoala.cleanup.di
 
+import com.kreativekoala.cleanup.FailureReporterInterceptor
 import com.kreativekoala.cleanup.data.remote.ArchiveApiService
 import com.kreativekoala.cleanup.data.remote.SigV4Interceptor
 import com.kreativekoala.cleanup.domain.service.ArchiveAuthService
@@ -28,6 +29,7 @@ object NetworkModule {
     fun provideOkHttpClient(sigV4Interceptor: SigV4Interceptor): OkHttpClient {
         return OkHttpClient.Builder()
             .addInterceptor(sigV4Interceptor)
+            .addInterceptor(FailureReporterInterceptor())
             .connectTimeout(30, TimeUnit.SECONDS)
             .readTimeout(60, TimeUnit.SECONDS)
             .writeTimeout(60, TimeUnit.SECONDS)
