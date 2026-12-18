@@ -21,6 +21,23 @@ object FailureRedactor {
         .replace(path, "<path>")
         .replace(fileName, "<file>")
 
+    private val frame = Regex("""^\s*(?:at [\w$.<>/@-]+\([\w$.\- ]*(?::\d+)?\)|\.\.\. \d+ (?:more|common frames omitted))\s*$""")
+    private val header = Regex("""^(\s*(?:Caused by: |Suppressed: )?)([\w$.]+)(:.*)?$""")
+
+    /**
+     * For crashes: keeps only code facts. Stack frames ("at pkg.Class.method(File.kt:12)") and exception class names stay; every
+     * exception message and any other line is removed, so no file name, path or text from the phone can survive (a regex for
+     * paths and names cannot be complete: a name with spaces or without a known extension slips through [scrub]).
+     */
+    fun crashText(text: String): String = text.lineSequence().joinToString("\n") { line ->
+        when {
+            frame.matches(line) -> line
+            else -> header.matchEntire(line)?.let { m ->
+                m.groupValues[1] + m.groupValues[2] + if (m.groupValues[3].isNotEmpty()) ": <message removed>" else ""
+            } ?: if (line.isBlank()) line else "<line removed>"
+        }
+    }
+
     private val staticSegments = setOf(
         "v1", "auth", "register", "upload", "presign", "complete", "items", "download", "initiate", "status", "quota",
     )

@@ -56,4 +56,30 @@ class FailureRedactorTest {
         assertTrue(AppFailures.isAppFailure(ArchiveError.InvalidResponse))
         assertTrue(AppFailures.isAppFailure(IllegalStateException("boom")))
     }
+
+    @Test
+    fun crashTextKeepsOnlyClassNamesAndFrames() {
+        val stack = "java.lang.RuntimeException: Unable to start activity: java.io.FileNotFoundException: /storage/emulated/0/DCIM/My Trip/IMG 1.jpg\n" +
+            "\tat com.kreativekoala.cleanup.ui.MainActivity.onCreate(MainActivity.kt:42)\n" +
+            "\tat java.base/java.lang.Thread.run(Thread.java:840)\n" +
+            "\tat android.media.MediaCodec.encode(Native Method)\n" +
+            "Caused by: java.io.FileNotFoundException: Vacation photo with grandma (No such file or directory)\n" +
+            "\tat java.io.FileInputStream.open0(Unknown Source)\n" +
+            "\t... 12 more\n" +
+            "my secret note text"
+        val out = FailureRedactor.crashText(stack)
+        listOf("Trip", "IMG", "Vacation", "grandma", "secret", "storage").forEach { assertFalse(out, out.contains(it)) }
+        assertEquals(
+            "java.lang.RuntimeException: <message removed>\n" +
+                "\tat com.kreativekoala.cleanup.ui.MainActivity.onCreate(MainActivity.kt:42)\n" +
+                "\tat java.base/java.lang.Thread.run(Thread.java:840)\n" +
+                "\tat android.media.MediaCodec.encode(Native Method)\n" +
+                "Caused by: java.io.FileNotFoundException: <message removed>\n" +
+                "\tat java.io.FileInputStream.open0(Unknown Source)\n" +
+                "\t... 12 more\n" +
+                "<line removed>",
+            out,
+        )
+        assertEquals("java.lang.IllegalStateException", FailureRedactor.crashText("java.lang.IllegalStateException"))
+    }
 }

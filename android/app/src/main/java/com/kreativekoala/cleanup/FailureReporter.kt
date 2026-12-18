@@ -7,6 +7,7 @@ import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 
 /**
@@ -17,7 +18,8 @@ import java.util.concurrent.atomic.AtomicInteger
  *   FailureReporter.failure("Upload PDF", exception)                        // handled failure
  *
  * Never put user content (note text, transcripts, emails) in message or context.
- * SmartSpace: every message and stack also goes through [FailureRedactor.scrub], so file paths, URIs and file names are removed.
+ * SmartSpace: a crash's message and stack keep only exception class names and stack frames ([FailureRedactor.crashText]); other
+ * reports go through [FailureRedactor.scrub]. No file name, path or photo data is sent.
  *
  * Reports from Firebase Test Lab and Google Play pre-launch devices (Settings.System "firebase.test.lab" == "true") carry
  * context test_lab=true, so the Worker and the release gate can leave the robots out of counts. Use [isTestLab] to tag analytics too.
@@ -49,7 +51,10 @@ object FailureReporter {
                 val body = build("crash", "uncaught", t.toString(), t.stackTraceToString(), mapOf("thread" to thread.name))
                 // Persist first: the process is about to die and the network may be down.
                 prefs()?.edit()?.putString(PENDING, body)?.commit()
-                if (post(body, timeoutMs = 3000)) prefs()?.edit()?.remove(PENDING)?.commit()
+                // Post on the reporter thread and wait (app-failure-reporter #164): a network call on the main thread throws
+                // NetworkOnMainThreadException, which left main-thread crashes to be sent only at the next launch.
+                val sent = try { io.submit<Boolean> { post(body, timeoutMs = 3000) }.get(3500, TimeUnit.MILLISECONDS) } catch (_: Throwable) { false }
+                if (sent) prefs()?.edit()?.remove(PENDING)?.commit()
             } catch (_: Throwable) {
             } finally {
                 previous?.uncaughtException(thread, t)
@@ -93,12 +98,16 @@ object FailureReporter {
         return sentThisMinute.incrementAndGet() > MAX_PER_MINUTE
     }
 
+    // Crashes carry exception text we did not write (it can hold a file name): code facts only. Other kinds carry fixed text written
+    // in this app, still scrubbed.
+    private fun redact(kind: String, text: String) = if (kind == "crash") FailureRedactor.crashText(text) else FailureRedactor.scrub(text)
+
     private fun build(kind: String, flow: String, message: String, stack: String, ctx: Map<String, String>): String {
         val base = mapOf("device" to "${Build.MANUFACTURER} ${Build.MODEL}", "android" to Build.VERSION.RELEASE)
         val c = JSONObject(ctx + base + (if (testLab) mapOf("test_lab" to "true") else emptyMap()))
         return JSONObject()
             .put("kind", kind).put("platform", "android").put("version", version)
-            .put("flow", flow).put("message", FailureRedactor.scrub(message)).put("stack", FailureRedactor.scrub(stack)).put("context", c)
+            .put("flow", flow).put("message", redact(kind, message)).put("stack", redact(kind, stack)).put("context", c)
             .apply { userRef?.let { put("user", JSONObject().put("ref", it)) } }
             .toString()
     }
