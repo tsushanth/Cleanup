@@ -46,13 +46,26 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         // Records the first-open date only; it never asks. Not repeated on a recreate.
         if (savedInstanceState == null) RatingKit.trackAppOpen(this)
+        // "What kept you away?" after 14+ days away (asked once, dismissible).
+        if (savedInstanceState == null) com.kreativekoala.cleanup.feedback.ExitFeedback.onColdStart(this)
 
         setContent {
             CleanupTheme {
                 CleanupApp()
                 AskForReviewAfterCleanup()
+                com.kreativekoala.cleanup.feedback.ExitFeedbackHost()
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        com.kreativekoala.cleanup.feedback.ExitFeedback.onVisible(this, true)
+    }
+
+    override fun onPause() {
+        com.kreativekoala.cleanup.feedback.ExitFeedback.onVisible(this, false)
+        super.onPause()
     }
 }
 
