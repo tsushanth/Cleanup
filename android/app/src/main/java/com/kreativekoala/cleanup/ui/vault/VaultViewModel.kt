@@ -1,6 +1,7 @@
 package com.kreativekoala.cleanup.ui.vault
 
 import androidx.annotation.StringRes
+import com.kreativekoala.cleanup.AppFailures
 import com.kreativekoala.cleanup.R
 import android.net.Uri
 import androidx.lifecycle.ViewModel
@@ -172,8 +173,9 @@ class VaultViewModel @Inject constructor(
             _uiState.update { it.copy(isLoading = true) }
             try {
                 vaultService.addToVault(uri, fileName, fileType, fileSize, deleteOriginal)
-            } catch (_: Exception) {
+            } catch (e: Exception) {
                 // Item will be added via Flow from Room
+                AppFailures.report("Add to vault", e)
             }
             _uiState.update { it.copy(isLoading = false, showAddSheet = false) }
         }
@@ -212,8 +214,9 @@ class VaultViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 vaultService.removeFromVault(item, restoreToPhotos = true)
-            } catch (_: Exception) {
+            } catch (e: Exception) {
                 // Handled by Flow
+                AppFailures.report("Restore from vault", e)
             }
             _uiState.update {
                 it.copy(selectedItem = null, showRestoreConfirmation = false)

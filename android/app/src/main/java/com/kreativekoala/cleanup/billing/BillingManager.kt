@@ -1,5 +1,6 @@
 package com.kreativekoala.cleanup.billing
 
+import com.kreativekoala.cleanup.FailureReporter
 import com.kreativekoala.cleanup.R
 import android.app.Activity
 import android.content.Context
@@ -157,6 +158,10 @@ class BillingManager @Inject constructor(
                 purchaseCallback?.invoke(false)
             }
             else -> {
+                // No network / Play unavailable is not an app failure; the response code is a Play Billing constant, not user data.
+                if (result.responseCode !in BILLING_NOT_APP_FAILURES) {
+                    FailureReporter.failure("Purchase", message = "Purchase failed: billing code ${result.responseCode}") // i18n-ok: report text
+                }
                 _lastError.value = context.getString(R.string.billing_error_purchase_failed, result.debugMessage)
                 purchaseCallback?.invoke(false)
             }
@@ -173,6 +178,8 @@ class BillingManager @Inject constructor(
 
         billingClient.acknowledgePurchase(params) { result ->
             if (result.responseCode != BillingClient.BillingResponseCode.OK) {
+                // An unacknowledged purchase is refunded by Play after 3 days, so this one always matters.
+                FailureReporter.failure("Acknowledge purchase", message = "Acknowledge failed: billing code ${result.responseCode}") // i18n-ok: report text
                 _lastError.value = context.getString(R.string.billing_error_acknowledge)
             }
         }
@@ -217,5 +224,15 @@ class BillingManager @Inject constructor(
         if (::billingClient.isInitialized) {
             billingClient.endConnection()
         }
+    }
+
+    private companion object {
+        val BILLING_NOT_APP_FAILURES = setOf(
+            BillingClient.BillingResponseCode.USER_CANCELED,
+            BillingClient.BillingResponseCode.NETWORK_ERROR,
+            BillingClient.BillingResponseCode.SERVICE_UNAVAILABLE,
+            BillingClient.BillingResponseCode.SERVICE_DISCONNECTED,
+            BillingClient.BillingResponseCode.ITEM_ALREADY_OWNED,
+        )
     }
 }

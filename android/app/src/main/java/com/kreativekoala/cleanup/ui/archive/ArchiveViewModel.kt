@@ -3,6 +3,7 @@ package com.kreativekoala.cleanup.ui.archive
 import dagger.hilt.android.qualifiers.ApplicationContext
 import android.content.Context
 import androidx.annotation.StringRes
+import com.kreativekoala.cleanup.AppFailures
 import com.kreativekoala.cleanup.R
 import android.net.Uri
 import androidx.lifecycle.ViewModel
@@ -137,6 +138,7 @@ class ArchiveViewModel @Inject constructor(
                 }
                 refreshQuota()
             } catch (e: Exception) {
+                AppFailures.report("Archive file", e)
                 _uiState.update {
                     it.copy(isLoading = false, errorMessage = appContext.getString(R.string.archive_failed_message, describe(e)))
                 }
@@ -155,6 +157,7 @@ class ArchiveViewModel @Inject constructor(
                 authService.signIn(googleIdToken)
                 _uiState.update { it.copy(isLoading = false, showSignIn = false) }
             } catch (e: Exception) {
+                AppFailures.report("Archive sign-in", e)
                 _uiState.update {
                     it.copy(isLoading = false, errorMessage = appContext.getString(R.string.archive_signin_failed_message, describe(e)))
                 }
