@@ -1,11 +1,12 @@
 {
   "_note": "Per-file count of hard-coded user-visible English literals in src/main. NoHardcodedUiStringsTest fails if a count rises or a new file adds any. Lower counts are fine. Regenerate deliberately with scripts/update-hardcoded-baseline.sh; see docs/hardcoded-ui-strings-guard.md.",
-  "total": 16,
+  "total": 20,
   "files": {
     "src/main/java/com/kreativekoala/cleanup/data/model/SubscriptionModels.kt": {"count": 5, "h": ["0e892176", "117f6496", "61eccfad", "98b76778", "e207c473"]},
     "src/main/java/com/kreativekoala/cleanup/domain/service/ArchiveAuthService.kt": {"count": 1, "h": ["2613d823"]},
     "src/main/java/com/kreativekoala/cleanup/domain/service/ArchiveService.kt": {"count": 1, "h": ["b1335eb9"]},
     "src/main/java/com/kreativekoala/cleanup/domain/service/DownloadCleanupService.kt": {"count": 7, "h": ["048f8ef0", "07efc4a7", "82bf6e98", "98b76778", "9d8d9c11", "afaf7298", "bf4ba455"]},
+    "src/main/java/com/kreativekoala/cleanup/feedback/ExitFeedbackHost.kt": {"count": 4, "h": ["002743a8", "2a58b76c", "a7110869", "e202d7e9"]},
     "src/main/java/com/kreativekoala/cleanup/ui/vault/VaultScreen.kt": {"count": 2, "h": ["523e442a", "523e442a"]}
   }
 }

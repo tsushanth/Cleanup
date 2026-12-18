@@ -14,8 +14,11 @@ android {
         applicationId = "com.kreativekoala.smartspace"
         minSdk = 26
         targetSdk = 36
-        versionCode = 16
-        versionName = "1.1.7"
+        versionCode = 17
+        versionName = "1.1.8"
+        // Exit and check-in questions (feedback/ExitFeedback.kt): the per-app key for the lifecycle server. Blank = nothing is sent.
+        // Release: ORG_GRADLE_PROJECT_exitFeedbackKey="$(security find-generic-password -s LIFECYCLE_KEY_SMARTSPACE -a app-lifecycle -w)"
+        buildConfigField("String", "EXIT_FEEDBACK_KEY", "\"${(project.findProperty("exitFeedbackKey") as String?) ?: ""}\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -64,6 +67,8 @@ android {
 }
 
 dependencies {
+    // UserSignalKit: the exit and check-in questions (feedback/ExitFeedback.kt)
+    implementation(project(":usersignal"))
     // Compose BOM
     val composeBom = platform(libs.compose.bom)
     implementation(composeBom)
@@ -157,4 +162,12 @@ dependencies {
     androidTestImplementation(composeBom)
     androidTestImplementation(libs.compose.ui.test)
     debugImplementation(libs.compose.ui.test.manifest)
+}
+
+// A release bundle without the exit-feedback key would ship the questions switched off: refuse to build it.
+val exitFeedbackKeyForRelease = (project.findProperty("exitFeedbackKey") as String?).orEmpty()
+tasks.matching { it.name == "bundleRelease" }.configureEach {
+    doFirst {
+        if (exitFeedbackKeyForRelease.isBlank()) throw GradleException("exitFeedbackKey is not set (Keychain LIFECYCLE_KEY_SMARTSPACE, account app-lifecycle)")
+    }
 }
