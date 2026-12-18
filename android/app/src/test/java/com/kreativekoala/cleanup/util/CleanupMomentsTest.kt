@@ -15,15 +15,21 @@ class CleanupMomentsTest {
     }
 
     @Test fun aCleanupThatRemovedSomethingWaitsToBeCountedOnce() {
-        CleanupMoments.report(3) { errors++ }
+        CleanupMoments.report(3)
         assertTrue(CleanupMoments.pending.value)
         assertTrue(CleanupMoments.consume())
         assertFalse(CleanupMoments.consume())
-        assertEquals(0, errors)
     }
 
-    @Test fun aCleanupThatRemovedNothingIsAnErrorNotASuccess() {
-        CleanupMoments.report(0) { errors++ }
+    /** A no-op must not start the 2 hour quiet period: report(0) never calls RatingKit.reportError (it has no hook to). */
+    @Test fun aCleanupThatRemovedNothingIsNeitherASuccessNorAnError() {
+        CleanupMoments.report(0)
+        assertFalse(CleanupMoments.pending.value)
+        assertFalse(CleanupMoments.consume())
+    }
+
+    @Test fun aFailedCleanupIsAnErrorNotASuccess() {
+        CleanupMoments.failed { errors++ }
         assertFalse(CleanupMoments.pending.value)
         assertEquals(1, errors)
     }

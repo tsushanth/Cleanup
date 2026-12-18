@@ -86,7 +86,7 @@ class ContactsCleanupViewModel @Inject constructor(
         viewModelScope.launch {
             val primary = group.contacts[primaryIndex]
             val merged = contactService.mergeContacts(group.contacts, primary)
-            CleanupMoments.report(if (merged) 1 else 0)
+            if (merged) CleanupMoments.report(1) else CleanupMoments.failed()
             paywallCoordinator.recordUsage(1)
             _uiState.update { it.copy(showMergeSheet = false, mergeGroup = null) }
             scan() // Refresh
@@ -106,7 +106,7 @@ class ContactsCleanupViewModel @Inject constructor(
 
         viewModelScope.launch {
             val deleted = contactService.deleteContacts(toDelete)
-            if (toDelete.isNotEmpty()) CleanupMoments.report(if (deleted) toDelete.size else 0)
+            if (toDelete.isNotEmpty()) { if (deleted) CleanupMoments.report(toDelete.size) else CleanupMoments.failed() }
             paywallCoordinator.recordUsage(toDelete.size)
             scan() // Refresh
         }
@@ -146,7 +146,7 @@ class ContactsCleanupViewModel @Inject constructor(
 
         viewModelScope.launch {
             val deleted = contactService.deleteContacts(toDelete)
-            if (toDelete.isNotEmpty()) CleanupMoments.report(if (deleted) toDelete.size else 0)
+            if (toDelete.isNotEmpty()) { if (deleted) CleanupMoments.report(toDelete.size) else CleanupMoments.failed() }
             _uiState.update { it.copy(selectedIncomplete = emptySet()) }
             scan() // Refresh
         }
