@@ -13,10 +13,16 @@ object CleanupMoments {
     private val _pending = MutableStateFlow(false)
     val pending: StateFlow<Boolean> = _pending.asStateFlow()
 
-    /** [removed] items are gone. Zero means the cleanup the user asked for failed, so RatingKit stays quiet for a while. */
-    fun report(removed: Int, onNothingRemoved: () -> Unit = RatingKit::reportError) {
-        if (removed > 0) _pending.value = true else onNothingRemoved()
+    /**
+     * [removed] items are gone. Zero is a harmless no-op (the files were already gone, nothing was left to remove), not
+     * a failure: it is neither a success nor an error, so it does not start RatingKit's 2 hour quiet period.
+     */
+    fun report(removed: Int) {
+        if (removed > 0) _pending.value = true
     }
+
+    /** The cleanup the user asked for failed outright (the system refused it), so RatingKit stays quiet for a while. */
+    fun failed(onFailure: () -> Unit = RatingKit::reportError) = onFailure()
 
     /** True exactly once for each waiting success. */
     fun consume(): Boolean = _pending.compareAndSet(expect = true, update = false)
