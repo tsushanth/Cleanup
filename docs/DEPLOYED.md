@@ -1,5 +1,13 @@
 # SmartSpace (com.kreativekoala.smartspace) Play releases
 
+## Android 1.1.7 (16) 2026-12-18: production completed 100% (uploaded straight to 100%, owner rule)
+- Source: origin/main `ad3c748e6835f5c9ce5b687f3b39e90844ebe2c0` (PR #34), tag `play/1.1.7-16`. AAB sha256 `6f5c96b811a8178900d09151a6e9737baa045dbb85f5c7940811c27ce74b8a6d` (Play returned the same). Signed with the upload key (certificate SHA-256 ED:D1:37:83:...:52:F7, jarsigner "jar verified"). Play edit 13779623640623929719; read-back: production 1.1.7 (16) completed, the only production release.
+- Content: crash and failure reports to app-failure-reporter as `smartspace-android` (owner approved 2026-12-18 with the privacy paragraph, kreative-koala-legal #58, live before this upload). Crash message and stack keep only exception class names and stack frames; handled failures (Archive file, Archive sign-in, Add to vault, Restore from vault, Compress video, Purchase, Acknowledge purchase) send a fixed text with the exception class or Play Billing code; archive API 5xx with item ids replaced, no query. Never photos, videos, contacts, file names, contents or paths. Test Lab / pre-launch devices tagged `test_lab=true`. No other change since play/1.1.6-15 (docs only). Manifest unchanged.
+- Build: clean worktree at that commit, `:app:testDebugUnitTest :app:assembleDebug :app:bundleRelease --no-daemon` (43 tests, 0 failures). The `:ratingkit` module's build directory was redirected to a private folder with a Gradle init script, because the shared RatingKit-Android checkout held classes compiled by another project with Kotlin 2.3 (the first attempt failed on them); sources are unchanged.
+- Release note (en-US): "Stability: crash reports now reach us so we can fix problems faster. They never include your photos, videos, contacts or file names."
+- Not done here: Play Data safety (Crash logs, Diagnostics) is for the owner in Play Console. Not verified: the release AAB on a device; the handled-failure paths.
+- Rollback: re-upload 1.1.6 (15) cannot lower the versionCode; fix forward with 1.1.8, or halt is not possible on a completed release.
+
 ## Android 1.1.6 (15) 2026-12-16: production completed 100% (raised by the release-approvals engine on its normal 48 h ladder)
 - Source: origin/main `029fec1`, tag `play/1.1.6-15`. AAB sha256 `d3c5cf87e0f2f9c528c636059363762859bad94c92072058e85924ba42c52906`. [ra-completed play/1.1.6-15]
 - Every step of the rollout (time at each fraction, gate results, who changed it) is in the release-approvals ledger on the Mac mini; the earlier entry for this versionCode below records the internal upload and its checks.
