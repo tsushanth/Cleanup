@@ -36,6 +36,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun OnboardingScreen(
     viewModel: OnboardingViewModel = hiltViewModel(),
+    showFreeLimits: Boolean = false,
     onComplete: () -> Unit
 ) {
     val pagerState = rememberPagerState(pageCount = { 4 })
@@ -112,6 +113,7 @@ fun OnboardingScreen(
                 3 -> ReadyPage(
                     hasMediaPermission = hasMediaPermission,
                     hasContactPermission = hasContactPermission,
+                    showFreeLimits = showFreeLimits,
                     onGetStarted = onComplete
                 )
             }
@@ -368,6 +370,7 @@ private fun ContactAccessPage(
 private fun ReadyPage(
     hasMediaPermission: Boolean,
     hasContactPermission: Boolean,
+    showFreeLimits: Boolean,
     onGetStarted: () -> Unit
 ) {
     Column(
@@ -428,18 +431,19 @@ private fun ReadyPage(
             granted = hasContactPermission
         )
 
-        Spacer(modifier = Modifier.height(32.dp))
-
-        // Free tier info
-        FreeFeatureRow(stringResource(R.string.onboarding_free_duplicates), Icons.Default.FileCopy)
-        Spacer(modifier = Modifier.height(14.dp))
-        FreeFeatureRow(stringResource(R.string.onboarding_free_similar), Icons.Default.PhotoLibrary)
-        Spacer(modifier = Modifier.height(14.dp))
-        FreeFeatureRow(stringResource(R.string.onboarding_free_screenshots), Icons.Default.Screenshot)
-        Spacer(modifier = Modifier.height(14.dp))
-        FreeFeatureRow(stringResource(R.string.onboarding_free_videos), Icons.Default.VideoLibrary)
-        Spacer(modifier = Modifier.height(14.dp))
-        FreeFeatureRow(stringResource(R.string.onboarding_free_contacts), Icons.Default.People)
+        // Free tier info: only while Pro is on sale (with no Pro there is no limit, so "5 free" would be wrong).
+        if (showFreeLimits) {
+            Spacer(modifier = Modifier.height(32.dp))
+            FreeFeatureRow(stringResource(R.string.onboarding_free_duplicates), Icons.Default.FileCopy)
+            Spacer(modifier = Modifier.height(14.dp))
+            FreeFeatureRow(stringResource(R.string.onboarding_free_similar), Icons.Default.PhotoLibrary)
+            Spacer(modifier = Modifier.height(14.dp))
+            FreeFeatureRow(stringResource(R.string.onboarding_free_screenshots), Icons.Default.Screenshot)
+            Spacer(modifier = Modifier.height(14.dp))
+            FreeFeatureRow(stringResource(R.string.onboarding_free_videos), Icons.Default.VideoLibrary)
+            Spacer(modifier = Modifier.height(14.dp))
+            FreeFeatureRow(stringResource(R.string.onboarding_free_contacts), Icons.Default.People)
+        }
 
         Spacer(modifier = Modifier.weight(1f))
 

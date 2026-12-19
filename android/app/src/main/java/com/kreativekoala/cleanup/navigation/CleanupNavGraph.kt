@@ -70,7 +70,10 @@ fun CleanupNavGraph(
         modifier = modifier
     ) {
         composable(Screen.Onboarding.route) {
-            OnboardingScreen(onComplete = onOnboardingComplete)
+            val store: PaywallViewModel = hiltViewModel()
+            val proOnSale by store.billingManager.proOnSale.collectAsState()
+            // The free-limit list only makes sense while Pro can be bought (owner 2026-12-18: Pro is not on sale).
+            OnboardingScreen(showFreeLimits = proOnSale, onComplete = onOnboardingComplete)
         }
 
         composable(Screen.Home.route) {
