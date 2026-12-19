@@ -32,6 +32,8 @@ class CleanupApplication : Application(), Configuration.Provider {
         // The app has no analytics service: review events go to the device log only (adb logcat -s RatingEvents).
         RatingKit.setEventListener { Log.i("RatingEvents", "${it.analyticsName} ${it.analyticsParams}") }
         RatingKit.init(this, appId = "smartspace")
+        // "Update available / What's new" card (RatingKit-Android :whatsnew): one background feed fetch, silent on failure.
+        com.kreativekoala.whatsnew.WhatsNew.init(this)
         billingManager.initialize()
     }
 }

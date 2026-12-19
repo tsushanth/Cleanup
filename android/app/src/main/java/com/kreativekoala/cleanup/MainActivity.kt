@@ -88,6 +88,16 @@ private fun CleanupApp() {
     val bottomNavRoutes = BottomNavItem.entries.map { it.screen.route }
     val showBottomBar = currentRoute in bottomNavRoutes
 
+    // "Update available / What's new" card: Home only, never onboarding, paywall or a cleanup in progress.
+    val whatsNewActivity = LocalContext.current as? Activity
+    val onHome = currentRoute == Screen.Home.route
+    LaunchedEffect(onHome) {
+        if (onHome && whatsNewActivity != null) {
+            delay(1_500)
+            com.kreativekoala.whatsnew.WhatsNew.maybeShow(whatsNewActivity)
+        }
+    }
+
     Scaffold(
         bottomBar = {
             if (showBottomBar) {

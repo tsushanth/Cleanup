@@ -145,6 +145,7 @@ dependencies {
 
     // Play In-App Review, through the shared RatingKit library
     implementation(project(":ratingkit"))
+    implementation(project(":whatsnew"))
 
     // Splash Screen
     implementation(libs.splashscreen)
