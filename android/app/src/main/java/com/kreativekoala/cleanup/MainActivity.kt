@@ -95,6 +95,8 @@ private fun CleanupApp() {
         if (onHome && whatsNewActivity != null) {
             delay(1_500)
             com.kreativekoala.whatsnew.WhatsNew.maybeShow(whatsNewActivity)
+            // Then "Enjoying SmartSpace?" (stays away if WhatsNew or the review ask showed this session).
+            EnjoyPrompt.maybeShow(whatsNewActivity, EnjoyPrompt.PLACEMENT_HOME)
         }
     }
 
@@ -144,7 +146,12 @@ private fun AskForReviewAfterCleanup() {
         if (!pending) return@LaunchedEffect
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             delay(1_500)
-            if (CleanupMoments.consume()) RatingKit.trackAction(activity)
+            if (CleanupMoments.consume()) {
+                RatingKit.trackAction(activity)
+                // Same success for "Enjoying SmartSpace?"; offered on the result right after the review ask had its turn.
+                EnjoyPrompt.recordSuccess(activity)
+                EnjoyPrompt.maybeShow(activity, EnjoyPrompt.PLACEMENT_AFTER_CLEANUP)
+            }
         }
     }
 }
