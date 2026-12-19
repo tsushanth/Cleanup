@@ -1,5 +1,12 @@
 # SmartSpace (com.kreativekoala.smartspace) Play releases
 
+## 2026-12-19 Android 1.1.9 (18) submitted to Play production
+
+- Full rollout requested with ERROR_IF_IN_REVIEW. The production track returned completed for build 18. Google review and storefront availability are separate.
+- In-app feedback question from #42, commit `e24f03bdd7`, tag `play/1.1.9-18`.
+- Bundle SHA-256 `adb8be0d4b35a861834a9baa30331a2a50fde4fd03e4f97238b0c05b99382169`.
+- S22 release launch passed. Separate debug QA seeded five successes at home. Verified the test response in app_feedback and removed it by ID. No matching rows remained.
+
 ## Android 1.1.8 (17) 2026-12-18: production completed 100%, sent for review (exit and check-in questions)
 - Source: origin/main `b5fbc5e` (PR #36, merged on top of 25ad96e so it includes #38), tag `play/1.1.8-17`. Built from main under the build lock after `:ratingkit:clean`, `:app:testDebugUnitTest :app:bundleRelease --no-build-cache`: 49 tests, 0 failures. AAB sha256 `24f8d69cf8ac5d5e067f45dc2db5a6a83de9d3e390033651dd8d85dbd1e2be7d` (Play returned the same). Upload certificate ED:D1:37:83:...:52:F7. BuildConfig differs from Play's 1.1.7 (16) universal APK only in VERSION_CODE, VERSION_NAME and the new EXIT_FEEDBACK_KEY (sha256 prefix cd8367364318, matches the registered app).
 - Content: exit and check-in questions through UserSignalKit-Android (owner request 2026-12-18): Settings > Send feedback (after Rate us, always opens); "Welcome back. What kept you away?" once after 14+ days away, 25 s into the session. Answers go to Supabase ScribeAI `app_lifecycle.feedback`, app `smartspace`, with no install id and no file data; an optional note. English only (i18n baseline accepted). Plus #38 (a cleanup that removed nothing is not an error).
