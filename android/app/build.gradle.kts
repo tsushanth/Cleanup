@@ -14,8 +14,8 @@ android {
         applicationId = "com.kreativekoala.smartspace"
         minSdk = 26
         targetSdk = 36
-        versionCode = 17
-        versionName = "1.1.8"
+        versionCode = 18
+        versionName = "1.1.9"
         // Exit and check-in questions (feedback/ExitFeedback.kt): the per-app key for the lifecycle server. Blank = nothing is sent.
         // Release: ORG_GRADLE_PROJECT_exitFeedbackKey="$(security find-generic-password -s LIFECYCLE_KEY_SMARTSPACE -a app-lifecycle -w)"
         buildConfigField("String", "EXIT_FEEDBACK_KEY", "\"${(project.findProperty("exitFeedbackKey") as String?) ?: ""}\"")
@@ -145,6 +145,7 @@ dependencies {
 
     // Play In-App Review, through the shared RatingKit library
     implementation(project(":ratingkit"))
+    implementation(project(":enjoy"))
     implementation(project(":whatsnew"))
 
     // Splash Screen

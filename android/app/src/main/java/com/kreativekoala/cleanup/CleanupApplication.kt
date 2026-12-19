@@ -34,6 +34,8 @@ class CleanupApplication : Application(), Configuration.Provider {
         RatingKit.init(this, appId = "smartspace")
         // "Update available / What's new" card (RatingKit-Android :whatsnew): one background feed fetch, silent on failure.
         com.kreativekoala.whatsnew.WhatsNew.init(this)
+        // "Enjoying SmartSpace?" Yes/No (RatingKit-Android :enjoy). Feedback for us only; never gates the review card.
+        EnjoyPrompt.init(this)
         billingManager.initialize()
     }
 }
