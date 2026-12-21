@@ -22,7 +22,7 @@ object EnjoyPrompt {
     const val PLACEMENT_HOME = "home"
 
     fun init(app: Application) {
-        Enjoy.init(app, Enjoy.Config(appName = app.getString(R.string.app_name), sink = HttpSink()))
+        Enjoy.init(app, Enjoy.Config(appName = app.getString(R.string.app_name), sink = HttpSink(), replyEmail = "support@kreativekoala.llc"))
         // No analytics service in this app: events go to the device log only (adb logcat -s EnjoyEvents).
         Enjoy.setEventListener { name, params -> Log.i("EnjoyEvents", "$name $params") }
     }
