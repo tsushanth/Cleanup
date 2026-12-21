@@ -1,0 +1,33 @@
+A SmartSpace segít helyet felszabadítani az Android-eszközödön: megkeresi és eltávolítja a duplikált fotókat, nagy videókat, kettőzött névjegyeket, régi APK-fájlokat és még sok mást.
+
+FŐ FUNKCIÓK
+
+Fotótisztítás
+Vizsgáld át a fotótáradat duplikátumok, hasonló felvételek és már nem szükséges képernyőképek után. Nézd át a javaslatokat egymás mellett, és egyetlen érintéssel szabadíts fel gigabájtnyi helyet.
+
+Videótisztítás
+Találd meg a helyet foglaló nagy és duplikált videókat. Minden videót megnézhetsz, mielőtt eldöntöd, megtartod vagy törlöd.
+
+Névjegytisztítás
+Ismerd fel a kettőzött vagy hiányos névjegyeket. Egyesítsd a duplikátumokat, és töröld a hiányos adatú névjegyeket, hogy rendezett maradjon a címjegyzéked.
+
+APK- és letöltéstisztítás
+Töröld a megmaradt APK telepítőfájlokat és a régi letöltéseket, amelyek értékes helyet foglalnak az eszközödön.
+
+Értesítéskezelő
+Vedd át az irányítást az alkalmazásértesítések felett. Nézd meg, mely alkalmazások küldenek értesítést, és nyisd meg az adott alkalmazás értesítési beállításait, hogy elnémítsd a felesleges értesítéseket.
+
+Biztonságos széf
+Védd privát fotóidat és videóidat ujjlenyomattal, arcfelismeréssel vagy PIN-kóddal. A bizalmas fájlok rejtve és biztonságban maradnak.
+
+Okos tárhelyösszesítő
+Világos képet kapsz arról, mi foglalja a tárhelyet. A kezdőképernyő megmutatja a tárhely megoszlását, és személyre szabott tisztítási javaslatokat ad.
+
+MIÉRT A SMARTSPACE?
+
+- Könnyű és gyors: nem terheli az eszközödet.
+- Az adatvédelem az első: minden vizsgálat az eszközödön történik. A fájljaidat engedélyed nélkül soha nem töltjük fel.
+- Egyszerű használat: letisztult, modern felület mindenkinek.
+- Részletes előnézetek: megerősítés előtt mindig látod, mit készülsz törölni.
+
+Töltsd le a SmartSpace-t még ma, és élvezd a gyorsabb, tisztább telefont.

@@ -6,7 +6,7 @@ Photos Cleanup
 Scan your photo library for duplicates, similar shots, and screenshots you no longer need. Review suggestions side-by-side and free up gigabytes of space with a single tap.
 
 Videos Cleanup
-Find large and duplicate video files eating up your storage. Preview each video before deciding to keep or remove it.
+Find large and duplicate video files eating up your storage. Preview each video before deciding to keep or remove it. Compress a large video to a smaller copy; your original is kept until you choose to remove it.
 
 Contacts Cleanup
 Detect duplicate or incomplete contacts. Merge duplicates and remove contacts with missing information to keep your address book tidy.
