@@ -36,6 +36,8 @@ class CleanupApplication : Application(), Configuration.Provider {
         com.kreativekoala.whatsnew.WhatsNew.init(this)
         // "Enjoying SmartSpace?" Yes/No (RatingKit-Android :enjoy). Feedback for us only; never gates the review card.
         EnjoyPrompt.init(this)
+        // Review card and "Enjoying?" events as id-free daily counters (app_lifecycle.prompt_counters): is the card ever reached?
+        com.kreativekoala.cleanup.feedback.RatingCounters.init(this)
         billingManager.initialize()
     }
 }
