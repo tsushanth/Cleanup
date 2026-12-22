@@ -154,6 +154,15 @@ private fun AskForReviewAfterCleanup() {
             }
         }
     }
+    // A purchase: RatingKit counts it as enough moments (its day gate and gaps still apply), 1.5 s after the paywall closed.
+    val purchasePending by CleanupMoments.purchasePending.collectAsState()
+    LaunchedEffect(purchasePending, lifecycle) {
+        if (!purchasePending) return@LaunchedEffect
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            delay(1_500)
+            if (CleanupMoments.consumePurchase()) RatingKit.trackPurchase(activity)
+        }
+    }
 }
 
 @Composable

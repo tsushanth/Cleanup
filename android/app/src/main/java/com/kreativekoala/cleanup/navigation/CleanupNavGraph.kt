@@ -165,7 +165,7 @@ fun CleanupNavGraph(
                     context = PaywallContext.Generic,
                     billingManager = viewModel.billingManager,
                     onDismiss = { navController.popBackStack() },
-                    onPurchaseComplete = { navController.popBackStack() }
+                    onPurchaseComplete = { navController.popBackStack(); com.kreativekoala.cleanup.util.CleanupMoments.purchased() }
                 )
             } else {
                 LaunchedEffect(Unit) { navController.popBackStack() }

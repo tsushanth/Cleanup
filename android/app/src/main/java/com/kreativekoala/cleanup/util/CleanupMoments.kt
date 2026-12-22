@@ -26,4 +26,19 @@ object CleanupMoments {
 
     /** True exactly once for each waiting success. */
     fun consume(): Boolean = _pending.compareAndSet(expect = true, update = false)
+
+    private val _purchasePending = MutableStateFlow(false)
+    val purchasePending: StateFlow<Boolean> = _purchasePending.asStateFlow()
+
+    /**
+     * A purchase went through (Play reported PURCHASED). The app-level effect passes it to RatingKit.trackPurchase once the
+     * paywall has closed and the screen behind it has settled, so a paying user can reach the card even after the free
+     * cleanups are used up.
+     */
+    fun purchased() {
+        _purchasePending.value = true
+    }
+
+    /** True exactly once for each waiting purchase. */
+    fun consumePurchase(): Boolean = _purchasePending.compareAndSet(expect = true, update = false)
 }
