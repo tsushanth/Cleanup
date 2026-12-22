@@ -31,7 +31,7 @@ class CleanupApplication : Application(), Configuration.Provider {
         ByteFormatter.init(this)
         // The app has no analytics service: review events go to the device log only (adb logcat -s RatingEvents).
         RatingKit.setEventListener { Log.i("RatingEvents", "${it.analyticsName} ${it.analyticsParams}") }
-        RatingKit.init(this, appId = "smartspace")
+        RatingKit.init(this, appId = "smartspace", config = RATING_CONFIG)
         // "Update available / What's new" card (RatingKit-Android :whatsnew): one background feed fetch, silent on failure.
         com.kreativekoala.whatsnew.WhatsNew.init(this)
         // "Enjoying SmartSpace?" Yes/No (RatingKit-Android :enjoy). Feedback for us only; never gates the review card.
@@ -41,3 +41,10 @@ class CleanupApplication : Application(), Configuration.Provider {
         billingManager.initialize()
     }
 }
+
+/**
+ * Review card: 2 cleanups that removed something, on any day, instead of the library's 2 days: 5 free cleanups are often used
+ * on day 1, after which only paying users could reach the card (rating audit 2026-12-22). A purchase also counts
+ * (RatingKit.trackPurchase). Gaps (60, then 120 days), 3 lifetime asks and the error quiet period stay the defaults.
+ */
+val RATING_CONFIG = com.kreativekoala.ratingkit.RatingPolicy.Config(minDaysSinceFirstOpen = 0)
