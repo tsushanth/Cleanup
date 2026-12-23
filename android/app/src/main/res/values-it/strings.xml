@@ -258,7 +258,7 @@
     <string name="settings_privacy_policy">Informativa sulla privacy</string>
     <string name="settings_terms">Termini di servizio</string>
     <string name="settings_rate_us">Valutaci</string>
-    <string name="settings_version">Versione 1.1 (2)</string>
+    <string name="settings_version">Versione %1$s (%2$d)</string>
     <string name="nav_home">Home</string>
     <string name="nav_photos">Foto</string>
     <string name="nav_videos">Video</string>

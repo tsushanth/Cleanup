@@ -273,7 +273,7 @@
     <string name="settings_privacy_policy">Tietosuojakäytäntö</string>
     <string name="settings_terms">Käyttöehdot</string>
     <string name="settings_rate_us">Arvioi meidät</string>
-    <string name="settings_version">Versio 1.1 (2)</string>
+    <string name="settings_version">Versio %1$s (%2$d)</string>
 
     <string name="nav_home">Koti</string>
     <string name="nav_photos">Kuvat</string>

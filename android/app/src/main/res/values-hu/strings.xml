@@ -273,7 +273,7 @@
     <string name="settings_privacy_policy">Adatvédelmi irányelvek</string>
     <string name="settings_terms">Felhasználási feltételek</string>
     <string name="settings_rate_us">Értékelés</string>
-    <string name="settings_version">1.1 (2) verzió</string>
+    <string name="settings_version">%1$s (%2$d) verzió</string>
 
     <string name="nav_home">Kezdőlap</string>
     <string name="nav_photos">Fotók</string>
