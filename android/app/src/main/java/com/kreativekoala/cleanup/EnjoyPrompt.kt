@@ -2,7 +2,6 @@ package com.kreativekoala.cleanup
 
 import android.app.Activity
 import android.app.Application
-import android.util.Log
 import com.kreativekoala.enjoy.Enjoy
 import com.kreativekoala.enjoy.HttpSink
 
@@ -23,8 +22,8 @@ object EnjoyPrompt {
 
     fun init(app: Application) {
         Enjoy.init(app, Enjoy.Config(appName = app.getString(R.string.app_name), sink = HttpSink(), replyEmail = "support@kreativekoala.llc"))
-        // No analytics service in this app: events go to the device log only (adb logcat -s EnjoyEvents).
-        Enjoy.setEventListener { name, params -> Log.i("EnjoyEvents", "$name $params") }
+        // The one Enjoy event listener is set in feedback/RatingCounters.init (device log, adb logcat -s EnjoyEvents, plus the
+        // id-free counters). Enjoy keeps only the last listener, so do not set another one here.
     }
 
     fun recordSuccess(activity: Activity?) {
