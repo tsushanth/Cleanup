@@ -6,12 +6,14 @@ import com.kreativekoala.enjoy.Enjoy
 import com.kreativekoala.enjoy.HttpSink
 
 /**
- * App glue for "Enjoying SmartSpace?" (RatingKit-Android `:enjoy`). The module owns eligibility (3 finished cleanups on 3
- * different days, or 5 in total; once per install; never after an answer or two dismissals) and keeps apart from the Play
+ * App glue for "Enjoying SmartSpace?" (RatingKit-Android `:enjoy`). The module owns eligibility, with no app-side override:
+ * offered after any completed action from the first one, only in a session where a success was recorded, at most once per
+ * session; after Yes it waits 14 days, after No 3 days, after a dismissal until the next session. It keeps apart from the Play
  * review ask and the WhatsNew card (one prompt per session).
  *
  * Successes are the same moments RatingKit counts (a cleanup that really removed something). The question is offered only on
- * calm screens: the cleanup result, right after RatingKit was told about it, and Home after the WhatsNew check. The answer
+ * calm screens: the cleanup result, right after RatingKit was told about it, and Home after the WhatsNew check (Home shows it
+ * only after a cleanup earlier in the same session: the library needs a success this session). The answer
  * never decides whether Play's review card shows. Answers go to https://kreativekoala.llc/api/feedback (HttpSink): package,
  * version, locale, answer, optional text, placement. Data safety already declares app interactions and other user-generated
  * content (optional, analytics).

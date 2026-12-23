@@ -23,4 +23,19 @@ class EnjoyPromptTest {
             assertTrue(p, Regex("[a-z0-9_]{1,40}").matches(p))
         }
     }
+
+    /** Every finished cleanup records the Enjoy success, after the review ask had its turn, then offers it on the result. */
+    @Test fun eachCleanupRecordsASuccessThenOffers() {
+        val main = File(src, "MainActivity.kt").readText()
+        val track = main.indexOf("RatingKit.trackAction(activity)")
+        val record = main.indexOf("EnjoyPrompt.recordSuccess(activity)")
+        val show = main.indexOf("EnjoyPrompt.maybeShow(activity, EnjoyPrompt.PLACEMENT_AFTER_CLEANUP)")
+        assertTrue(track in 0 until record && record < show)
+    }
+
+    /** The library owns eligibility: no app-side thresholds. */
+    @Test fun noAppSideEligibilityOverride() {
+        val glue = File(src, "EnjoyPrompt.kt").readText()
+        for (k in listOf("minSuccesses", "minDistinctDays", "totalSuccesses")) assertFalse(k, glue.contains("$k ="))
+    }
 }
