@@ -288,7 +288,7 @@
     <string name="settings_privacy_policy">\uac1c\uc778\uc815\ubcf4 \ucc98\ub9ac\ubc29\uce68</string>
     <string name="settings_terms">\uc774\uc6a9\uc57d\uad00</string>
     <string name="settings_rate_us">\ud3c9\uac00\ud558\uae30</string>
-    <string name="settings_version">\ubc84\uc804 1.1 (2)</string>
+    <string name="settings_version">\ubc84\uc804 %1$s (%2$d)</string>
 
     <!-- ==================== NAV / LOGIN / PLACEHOLDER ==================== -->
     <string name="nav_home">\ud648</string>

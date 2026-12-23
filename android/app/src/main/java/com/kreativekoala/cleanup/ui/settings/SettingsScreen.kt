@@ -80,7 +80,7 @@ fun SettingsScreen(
             item { SettingsRow("Send feedback", Icons.Default.Feedback) { com.kreativekoala.cleanup.feedback.ExitFeedback.onSettingsFeedback(context) } }
             item {
                 Text(
-                    stringResource(R.string.settings_version),
+                    stringResource(R.string.settings_version, com.kreativekoala.cleanup.BuildConfig.VERSION_NAME, com.kreativekoala.cleanup.BuildConfig.VERSION_CODE),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(vertical = 16.dp)

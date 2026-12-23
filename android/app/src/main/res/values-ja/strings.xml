@@ -288,7 +288,7 @@
     <string name="settings_privacy_policy">\u30d7\u30e9\u30a4\u30d0\u30b7\u30fc\u30dd\u30ea\u30b7\u30fc</string>
     <string name="settings_terms">\u5229\u7528\u898f\u7d04</string>
     <string name="settings_rate_us">\u8a55\u4fa1\u3059\u308b</string>
-    <string name="settings_version">\u30d0\u30fc\u30b8\u30e7\u30f3 1.1 (2)</string>
+    <string name="settings_version">\u30d0\u30fc\u30b8\u30e7\u30f3 %1$s (%2$d)</string>
 
     <!-- ==================== NAV / LOGIN / PLACEHOLDER ==================== -->
     <string name="nav_home">\u30db\u30fc\u30e0</string>

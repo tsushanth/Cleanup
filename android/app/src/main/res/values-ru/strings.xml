@@ -288,7 +288,7 @@
     <string name="settings_privacy_policy">Политика конфиденциальности</string>
     <string name="settings_terms">Условия использования</string>
     <string name="settings_rate_us">Оцените нас</string>
-    <string name="settings_version">Версия 1.1 (2)</string>
+    <string name="settings_version">Версия %1$s (%2$d)</string>
 
     <!-- ==================== NAV / LOGIN / PLACEHOLDER ==================== -->
     <string name="nav_home">Главная</string>

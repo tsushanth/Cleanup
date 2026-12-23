@@ -273,7 +273,7 @@
     <string name="settings_privacy_policy">Πολιτική απορρήτου</string>
     <string name="settings_terms">Όροι χρήσης</string>
     <string name="settings_rate_us">Βαθμολογήστε μας</string>
-    <string name="settings_version">Έκδοση 1.1 (2)</string>
+    <string name="settings_version">Έκδοση %1$s (%2$d)</string>
 
     <string name="nav_home">Αρχική</string>
     <string name="nav_photos">Φωτογραφίες</string>

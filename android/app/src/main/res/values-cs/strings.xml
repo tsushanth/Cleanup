@@ -272,7 +272,7 @@
     <string name="settings_privacy_policy">Zásady ochrany osobních údajů</string>
     <string name="settings_terms">Podmínky služby</string>
     <string name="settings_rate_us">Ohodnoťte nás</string>
-    <string name="settings_version">Verze 1.1 (2)</string>
+    <string name="settings_version">Verze %1$s (%2$d)</string>
 
     <string name="nav_home">Domů</string>
     <string name="nav_photos">Fotky</string>
