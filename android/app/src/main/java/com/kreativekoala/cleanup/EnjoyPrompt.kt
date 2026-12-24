@@ -29,7 +29,7 @@ object EnjoyPrompt {
     }
 
     fun recordSuccess(activity: Activity?) {
-        activity?.let { Enjoy.recordSuccess(it) }
+        activity?.let { Enjoy.recordSuccess(it, "cleanup_done") }
     }
 
     fun maybeShow(activity: Activity?, placement: String) {
