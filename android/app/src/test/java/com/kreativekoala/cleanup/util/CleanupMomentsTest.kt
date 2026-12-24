@@ -45,8 +45,9 @@ class CleanupMomentsTest {
         assertFalse(CleanupMoments.consumePurchase())
     }
 
-    @Test fun twoCleanupsOnDayZeroMayAsk() {
-        val state = RatingPolicy.State(firstOpenAt = now - 60_000, moments = 2)
+    @Test fun theFirstCleanupOnDayZeroMayAsk() {
+        assertEquals(1, RATING_CONFIG.minMoments)
+        val state = RatingPolicy.State(firstOpenAt = now - 60_000, moments = 1)
         assertEquals(RatingPolicy.Decision.Ask, RatingPolicy.decide(state, now, RATING_CONFIG, RatingPolicy.Trigger.MOMENT))
     }
 
@@ -59,6 +60,5 @@ class CleanupMomentsTest {
         val d = RatingPolicy.Config()
         assertEquals(d.maxAttempts, RATING_CONFIG.maxAttempts)
         assertEquals(d.gapsDays, RATING_CONFIG.gapsDays)
-        assertEquals(d.minMoments, RATING_CONFIG.minMoments)
     }
 }

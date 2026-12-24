@@ -43,8 +43,9 @@ class CleanupApplication : Application(), Configuration.Provider {
 }
 
 /**
- * Review card: 2 cleanups that removed something, on any day, instead of the library's 2 days: 5 free cleanups are often used
- * on day 1, after which only paying users could reach the card (rating audit 2026-12-22). A purchase also counts
- * (RatingKit.trackPurchase). Gaps (60, then 120 days), 3 lifetime asks and the error quiet period stay the defaults.
+ * Review card: the first cleanup that removed something, on any day (owner, 2026-12-23: ask at the first success), instead of the
+ * library's 2 moments / 2 days: 5 free cleanups are often used on day 1, after which only paying users could reach the card (rating
+ * audit 2026-12-22). A purchase also counts (RatingKit.trackPurchase). Gaps (60, then 120 days), 3 lifetime asks and the error quiet
+ * period stay the defaults.
  */
-val RATING_CONFIG = com.kreativekoala.ratingkit.RatingPolicy.Config(minDaysSinceFirstOpen = 0)
+val RATING_CONFIG = com.kreativekoala.ratingkit.RatingPolicy.Config(minMoments = 1, minDaysSinceFirstOpen = 0)
