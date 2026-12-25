@@ -26,6 +26,8 @@ class CleanupApplication : Application(), Configuration.Provider {
 
     override fun onCreate() {
         super.onCreate()
+        // Device facts on every UserSignalKit answer and counter (robot filtering, owner 2026-12-25). Evaluated on the sender's thread.
+        com.kreativekoala.usersignal.WireExtras.supplier = { com.kreativekoala.ratingkit.DeviceTags.fields(this) }
         // Crashes and handled failures (never file names, paths or photo data: see FailureRedactor) go to our own reporter.
         FailureReporter.init(this, "smartspace-android", "afr_66624d86b91ce77a32d77265d6299279", BuildConfig.VERSION_NAME)
         ByteFormatter.init(this)
