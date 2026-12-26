@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_cleanup_offer_title">Monatliche Erinnerung zum Aufräumen?</string>
+    <string name="notif_cleanup_offer_body">Höchstens einmal im Monat und nur, wenn es neue Screenshots oder Duplikate zu prüfen gibt.</string>
+    <string name="notif_offer_turn_on">Aktivieren</string>
+    <string name="notif_offer_not_now">Nicht jetzt</string>
+    <plurals name="notif_cleanup_title">
+        <item quantity="one">%1$d neues Foto zum Prüfen</item>
+        <item quantity="other">%1$d neue Fotos zum Prüfen</item>
+    </plurals>
+    <string name="notif_cleanup_body">%1$s an Screenshots und Duplikaten seit deiner letzten Bereinigung.</string>
+    <string name="notif_cleanup_setting">Monatliche Aufräum-Erinnerung</string>
+</resources>

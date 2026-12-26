@@ -103,6 +103,9 @@ fun HomeScreen(
                 )
             }
 
+            // Monthly cleanup reminder: offered once, after the first finished cleanup.
+            item { com.kreativekoala.cleanup.notify.MonthlyCleanupOfferCard() }
+
             // Scanning progress
             if (uiState.isScanning) {
                 item {

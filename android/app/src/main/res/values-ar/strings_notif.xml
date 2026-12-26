@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_cleanup_offer_title">هل تريد تذكيرًا شهريًا بالتنظيف؟</string>
+    <string name="notif_cleanup_offer_body">مرة واحدة في الشهر كحد أقصى، وفقط عند وجود لقطات شاشة أو صور مكررة جديدة للمراجعة.</string>
+    <string name="notif_offer_turn_on">تفعيل</string>
+    <string name="notif_offer_not_now">ليس الآن</string>
+    <plurals name="notif_cleanup_title">
+        <item quantity="zero">%1$d صورة جديدة للمراجعة</item>
+        <item quantity="one">%1$d صورة جديدة للمراجعة</item>
+        <item quantity="two">%1$d صورتان جديدتان للمراجعة</item>
+        <item quantity="few">%1$d صور جديدة للمراجعة</item>
+        <item quantity="many">%1$d صورة جديدة للمراجعة</item>
+        <item quantity="other">%1$d صورة جديدة للمراجعة</item>
+    </plurals>
+    <string name="notif_cleanup_body">%1$s من لقطات الشاشة والصور المكررة منذ آخر تنظيف.</string>
+    <string name="notif_cleanup_setting">تذكير شهري بالتنظيف</string>
+</resources>

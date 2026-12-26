@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_cleanup_offer_title">Vill du få en månatlig påminnelse om rensning?</string>
+    <string name="notif_cleanup_offer_body">Högst en gång i månaden, och bara när det finns nya skärmbilder eller dubbletter att granska.</string>
+    <string name="notif_offer_turn_on">Aktivera</string>
+    <string name="notif_offer_not_now">Inte nu</string>
+    <plurals name="notif_cleanup_title">
+        <item quantity="one">%1$d nytt foto att granska</item>
+        <item quantity="other">%1$d nya foton att granska</item>
+    </plurals>
+    <string name="notif_cleanup_body">%1$s skärmbilder och dubbletter sedan din senaste rensning.</string>
+    <string name="notif_cleanup_setting">Månatlig påminnelse om rensning</string>
+</resources>

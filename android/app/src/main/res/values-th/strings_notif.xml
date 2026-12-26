@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_cleanup_offer_title">รับการแจ้งเตือนให้ล้างข้อมูลรายเดือนไหม</string>
+    <string name="notif_cleanup_offer_body">ไม่เกินเดือนละครั้ง และเฉพาะเมื่อมีภาพหน้าจอหรือรายการซ้ำใหม่ให้ตรวจสอบ</string>
+    <string name="notif_offer_turn_on">เปิด</string>
+    <string name="notif_offer_not_now">ไว้ทีหลัง</string>
+    <plurals name="notif_cleanup_title">
+        <item quantity="other">มีรูปภาพใหม่ %1$d รูปให้ตรวจสอบ</item>
+    </plurals>
+    <string name="notif_cleanup_body">ภาพหน้าจอและรายการซ้ำ %1$s นับตั้งแต่การล้างครั้งล่าสุด</string>
+    <string name="notif_cleanup_setting">การแจ้งเตือนให้ล้างข้อมูลรายเดือน</string>
+</resources>

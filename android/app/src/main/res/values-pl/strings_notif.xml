@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_cleanup_offer_title">Włączyć comiesięczne przypomnienie o porządkach?</string>
+    <string name="notif_cleanup_offer_body">Najwyżej raz w miesiącu i tylko wtedy, gdy pojawią się nowe zrzuty ekranu lub duplikaty do przejrzenia.</string>
+    <string name="notif_offer_turn_on">Włącz</string>
+    <string name="notif_offer_not_now">Nie teraz</string>
+    <plurals name="notif_cleanup_title">
+        <item quantity="one">%1$d nowe zdjęcie do przejrzenia</item>
+        <item quantity="few">%1$d nowe zdjęcia do przejrzenia</item>
+        <item quantity="many">%1$d nowych zdjęć do przejrzenia</item>
+        <item quantity="other">%1$d nowego zdjęcia do przejrzenia</item>
+    </plurals>
+    <string name="notif_cleanup_body">%1$s zrzutów ekranu i duplikatów od ostatnich porządków.</string>
+    <string name="notif_cleanup_setting">Comiesięczne przypomnienie o porządkach</string>
+</resources>

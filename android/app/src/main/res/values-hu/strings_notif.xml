@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_cleanup_offer_title">Kérsz havi takarítási emlékeztetőt?</string>
+    <string name="notif_cleanup_offer_body">Legfeljebb havonta egyszer, csak ha új képernyőképek vagy ismétlődések várnak átnézésre.</string>
+    <string name="notif_offer_turn_on">Bekapcsolás</string>
+    <string name="notif_offer_not_now">Most nem</string>
+    <plurals name="notif_cleanup_title">
+        <item quantity="one">%1$d új fotó vár átnézésre</item>
+        <item quantity="other">%1$d új fotó vár átnézésre</item>
+    </plurals>
+    <string name="notif_cleanup_body">%1$s képernyőkép és ismétlődés az utolsó takarítás óta.</string>
+    <string name="notif_cleanup_setting">Havi takarítási emlékeztető</string>
+</resources>

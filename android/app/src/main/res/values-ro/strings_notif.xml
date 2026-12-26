@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_cleanup_offer_title">Vrei un memento lunar de curățare?</string>
+    <string name="notif_cleanup_offer_body">Cel mult o dată pe lună, doar când există capturi de ecran sau duplicate noi de verificat.</string>
+    <string name="notif_offer_turn_on">Activează</string>
+    <string name="notif_offer_not_now">Nu acum</string>
+    <plurals name="notif_cleanup_title">
+        <item quantity="one">%1$d fotografie nouă de verificat</item>
+        <item quantity="few">%1$d fotografii noi de verificat</item>
+        <item quantity="other">%1$d de fotografii noi de verificat</item>
+    </plurals>
+    <string name="notif_cleanup_body">%1$s de capturi de ecran și duplicate de la ultima curățare.</string>
+    <string name="notif_cleanup_setting">Memento lunar de curățare</string>
+</resources>

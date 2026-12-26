@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_cleanup_offer_title">Recevoir un rappel de nettoyage mensuel ?</string>
+    <string name="notif_cleanup_offer_body">Une fois par mois au maximum, uniquement s\'il y a de nouvelles captures d\'écran ou de nouveaux doublons à vérifier.</string>
+    <string name="notif_offer_turn_on">Activer</string>
+    <string name="notif_offer_not_now">Plus tard</string>
+    <plurals name="notif_cleanup_title">
+        <item quantity="one">%1$d nouvelle photo à vérifier</item>
+        <item quantity="many">%1$d nouvelles photos à vérifier</item>
+        <item quantity="other">%1$d nouvelles photos à vérifier</item>
+    </plurals>
+    <string name="notif_cleanup_body">%1$s de captures d\'écran et de doublons depuis votre dernier nettoyage.</string>
+    <string name="notif_cleanup_setting">Rappel de nettoyage mensuel</string>
+</resources>

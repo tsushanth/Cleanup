@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_cleanup_offer_title">Θέλετε μηνιαία υπενθύμιση καθαρισμού;</string>
+    <string name="notif_cleanup_offer_body">Το πολύ μία φορά τον μήνα και μόνο όταν υπάρχουν νέα στιγμιότυπα οθόνης ή διπλότυπα για έλεγχο.</string>
+    <string name="notif_offer_turn_on">Ενεργοποίηση</string>
+    <string name="notif_offer_not_now">Όχι τώρα</string>
+    <plurals name="notif_cleanup_title">
+        <item quantity="one">%1$d νέα φωτογραφία για έλεγχο</item>
+        <item quantity="other">%1$d νέες φωτογραφίες για έλεγχο</item>
+    </plurals>
+    <string name="notif_cleanup_body">%1$s σε στιγμιότυπα οθόνης και διπλότυπα από τον τελευταίο καθαρισμό.</string>
+    <string name="notif_cleanup_setting">Μηνιαία υπενθύμιση καθαρισμού</string>
+</resources>

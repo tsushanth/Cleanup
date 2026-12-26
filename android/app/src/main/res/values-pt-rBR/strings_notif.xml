@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_cleanup_offer_title">Receber um lembrete mensal de limpeza?</string>
+    <string name="notif_cleanup_offer_body">No máximo uma vez por mês, só quando houver novas capturas de tela ou duplicatas para revisar.</string>
+    <string name="notif_offer_turn_on">Ativar</string>
+    <string name="notif_offer_not_now">Agora não</string>
+    <plurals name="notif_cleanup_title">
+        <item quantity="one">%1$d nova foto para revisar</item>
+        <item quantity="many">%1$d novas fotos para revisar</item>
+        <item quantity="other">%1$d novas fotos para revisar</item>
+    </plurals>
+    <string name="notif_cleanup_body">%1$s em capturas de tela e duplicatas desde a última limpeza.</string>
+    <string name="notif_cleanup_setting">Lembrete mensal de limpeza</string>
+</resources>

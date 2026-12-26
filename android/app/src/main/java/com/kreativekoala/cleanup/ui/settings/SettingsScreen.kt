@@ -67,6 +67,7 @@ fun SettingsScreen(
             item { SettingsRow(stringResource(R.string.settings_secret_space), Icons.Default.Lock, onClick = onNavigateToVault) }
             item { SettingsRow(stringResource(R.string.settings_email_cleanup), Icons.Default.Email, onClick = onNavigateToEmailCleanup) }
             item { SettingsRow(stringResource(R.string.settings_widgets), Icons.Default.Widgets, onClick = onNavigateToWidgets) }
+            item { com.kreativekoala.cleanup.notify.MonthlyCleanupSwitchRow() }
 
             item {
                 Spacer(modifier = Modifier.height(8.dp))
