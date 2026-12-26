@@ -64,6 +64,15 @@ fun CleanupNavGraph(
     onOnboardingComplete: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    // Feature screens opened (photos, videos, contacts, vault, APK, downloads, notification manager, email): one id-free
+    // counter per visit (FeatureEvents, dashboard row 31). Routes not in FeatureEvents.STEPS (home, settings, ...) are dropped.
+    androidx.compose.runtime.DisposableEffect(navController) {
+        val listener = androidx.navigation.NavController.OnDestinationChangedListener { _, destination, _ ->
+            destination.route?.let { com.kreativekoala.cleanup.feedback.FeatureEvents.record(com.kreativekoala.cleanup.feedback.FeatureEvents.openedStep(it)) }
+        }
+        navController.addOnDestinationChangedListener(listener)
+        onDispose { navController.removeOnDestinationChangedListener(listener) }
+    }
     NavHost(
         navController = navController,
         startDestination = startDestination,

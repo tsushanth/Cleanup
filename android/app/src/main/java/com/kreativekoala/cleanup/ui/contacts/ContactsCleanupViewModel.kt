@@ -87,6 +87,7 @@ class ContactsCleanupViewModel @Inject constructor(
             val primary = group.contacts[primaryIndex]
             val merged = contactService.mergeContacts(group.contacts, primary)
             if (merged) CleanupMoments.report(1) else CleanupMoments.failed()
+            if (merged) com.kreativekoala.cleanup.feedback.FeatureEvents.record(com.kreativekoala.cleanup.feedback.FeatureEvents.CONTACTS_MERGED)
             paywallCoordinator.recordUsage(1)
             _uiState.update { it.copy(showMergeSheet = false, mergeGroup = null) }
             scan() // Refresh
@@ -107,6 +108,7 @@ class ContactsCleanupViewModel @Inject constructor(
         viewModelScope.launch {
             val deleted = contactService.deleteContacts(toDelete)
             if (toDelete.isNotEmpty()) { if (deleted) CleanupMoments.report(toDelete.size) else CleanupMoments.failed() }
+            if (toDelete.isNotEmpty() && deleted) com.kreativekoala.cleanup.feedback.FeatureEvents.record(com.kreativekoala.cleanup.feedback.FeatureEvents.CLEANUP_DONE_CONTACTS)
             paywallCoordinator.recordUsage(toDelete.size)
             scan() // Refresh
         }
@@ -147,6 +149,7 @@ class ContactsCleanupViewModel @Inject constructor(
         viewModelScope.launch {
             val deleted = contactService.deleteContacts(toDelete)
             if (toDelete.isNotEmpty()) { if (deleted) CleanupMoments.report(toDelete.size) else CleanupMoments.failed() }
+            if (toDelete.isNotEmpty() && deleted) com.kreativekoala.cleanup.feedback.FeatureEvents.record(com.kreativekoala.cleanup.feedback.FeatureEvents.CLEANUP_DONE_CONTACTS)
             _uiState.update { it.copy(selectedIncomplete = emptySet()) }
             scan() // Refresh
         }

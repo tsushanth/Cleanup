@@ -74,6 +74,7 @@ class ApkCleanupViewModel @Inject constructor(
             val count = apkCleanupService.deleteApks(filesToDelete)
             _uiState.update { it.copy(isDeleting = false, deletedCount = count, selectedFiles = emptySet()) }
             if (filesToDelete.isNotEmpty()) CleanupMoments.report(count)
+            if (count > 0) com.kreativekoala.cleanup.feedback.FeatureEvents.record(com.kreativekoala.cleanup.feedback.FeatureEvents.CLEANUP_DONE_APK)
             scan()
         }
     }
