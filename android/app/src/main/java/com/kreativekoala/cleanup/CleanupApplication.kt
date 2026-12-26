@@ -40,6 +40,8 @@ class CleanupApplication : Application(), Configuration.Provider {
         EnjoyPrompt.init(this)
         // Review card and "Enjoying?" events as id-free daily counters (app_lifecycle.prompt_counters): is the card ever reached?
         com.kreativekoala.cleanup.feedback.RatingCounters.init(this)
+        // First open and first core action (a cleanup that removed something) as two once-per-install, id-free counters (Activation.kt, dashboard row 26).
+        com.kreativekoala.cleanup.feedback.Activation.start(this)
         billingManager.initialize()
     }
 }
