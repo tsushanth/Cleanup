@@ -42,6 +42,8 @@ class CleanupApplication : Application(), Configuration.Provider {
         com.kreativekoala.cleanup.feedback.RatingCounters.init(this)
         // First open and first core action (a cleanup that removed something) as two once-per-install, id-free counters (Activation.kt, dashboard row 26).
         com.kreativekoala.cleanup.feedback.Activation.start(this)
+        // Feature use (each cleanup screen opened / finished, vault, compression, paywall) as id-free daily counters (FeatureEvents.kt, dashboard row 31).
+        com.kreativekoala.cleanup.feedback.FeatureEvents.init(this)
         billingManager.initialize()
     }
 }
