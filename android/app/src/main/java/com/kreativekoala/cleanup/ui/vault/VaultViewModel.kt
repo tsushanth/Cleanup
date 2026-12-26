@@ -173,6 +173,7 @@ class VaultViewModel @Inject constructor(
             _uiState.update { it.copy(isLoading = true) }
             try {
                 vaultService.addToVault(uri, fileName, fileType, fileSize, deleteOriginal)
+                com.kreativekoala.cleanup.feedback.FeatureEvents.record(com.kreativekoala.cleanup.feedback.FeatureEvents.VAULT_ADDED)
             } catch (e: Exception) {
                 // Item will be added via Flow from Room
                 AppFailures.report("Add to vault", e)
@@ -214,6 +215,7 @@ class VaultViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 vaultService.removeFromVault(item, restoreToPhotos = true)
+                com.kreativekoala.cleanup.feedback.FeatureEvents.record(com.kreativekoala.cleanup.feedback.FeatureEvents.VAULT_RESTORED)
             } catch (e: Exception) {
                 // Handled by Flow
                 AppFailures.report("Restore from vault", e)

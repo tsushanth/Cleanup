@@ -246,6 +246,7 @@ class VideosCleanupViewModel @Inject constructor(
 
         val deletedIds = _uiState.value.selectedVideoIds
         CleanupMoments.report(removed ?: deletedIds.size)
+        if ((removed ?: deletedIds.size) > 0) com.kreativekoala.cleanup.feedback.FeatureEvents.record(com.kreativekoala.cleanup.feedback.FeatureEvents.CLEANUP_DONE_VIDEOS)
 
         // Remove deleted items from current state instead of rescanning
         _uiState.update { state ->
@@ -348,6 +349,7 @@ class VideosCleanupViewModel @Inject constructor(
             _uiState.update {
                 it.copy(isCompressing = false, selectedCompressionIds = emptySet(), compressionSummary = summary)
             }
+            if (summary.saved > 0) com.kreativekoala.cleanup.feedback.FeatureEvents.record(com.kreativekoala.cleanup.feedback.FeatureEvents.VIDEOS_COMPRESSED)
             if (summary.saved > 0) {
                 scanResultsCache.invalidateVideos()
                 rescan()

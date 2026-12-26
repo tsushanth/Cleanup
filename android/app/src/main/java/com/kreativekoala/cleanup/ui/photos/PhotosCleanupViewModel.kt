@@ -360,6 +360,7 @@ class PhotosCleanupViewModel @Inject constructor(
 
         val deletedIds = _uiState.value.selectedAssets
         CleanupMoments.report(removed ?: deletedIds.size)
+        if ((removed ?: deletedIds.size) > 0) com.kreativekoala.cleanup.feedback.FeatureEvents.record(com.kreativekoala.cleanup.feedback.FeatureEvents.CLEANUP_DONE_PHOTOS)
 
         // Remove deleted items from current state instead of rescanning
         loadedPhotos = loadedPhotos.filter { it.id !in deletedIds }

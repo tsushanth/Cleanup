@@ -44,6 +44,7 @@ fun PaywallScreen(
     val purchaseInProgress by billingManager.purchaseInProgress.collectAsState()
     val lastError by billingManager.lastError.collectAsState()
     val activity = LocalContext.current as? Activity
+    androidx.compose.runtime.LaunchedEffect(Unit) { com.kreativekoala.cleanup.feedback.FeatureEvents.record(com.kreativekoala.cleanup.feedback.FeatureEvents.PAYWALL_SHOWN) }
 
     val proProducts = billingManager.proProducts
     var selectedProductIndex by remember { mutableIntStateOf(0) } // 0 = yearly (best value)

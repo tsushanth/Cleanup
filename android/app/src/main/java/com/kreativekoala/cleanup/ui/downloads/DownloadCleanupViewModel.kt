@@ -87,6 +87,7 @@ class DownloadCleanupViewModel @Inject constructor(
             val count = downloadCleanupService.deleteFiles(filesToDelete)
             _uiState.update { it.copy(isDeleting = false, deletedCount = count, selectedFiles = emptySet()) }
             if (filesToDelete.isNotEmpty()) CleanupMoments.report(count)
+            if (count > 0) com.kreativekoala.cleanup.feedback.FeatureEvents.record(com.kreativekoala.cleanup.feedback.FeatureEvents.CLEANUP_DONE_DOWNLOADS)
             scan()
         }
     }

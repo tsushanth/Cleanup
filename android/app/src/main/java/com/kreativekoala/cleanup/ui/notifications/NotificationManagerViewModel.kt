@@ -36,6 +36,7 @@ class NotificationManagerViewModel @Inject constructor(
     }
 
     fun getAppNotificationSettingsIntent(packageName: String): Intent {
+        com.kreativekoala.cleanup.feedback.FeatureEvents.record(com.kreativekoala.cleanup.feedback.FeatureEvents.NOTIF_APP_SETTINGS)
         return Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
             putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
         }
