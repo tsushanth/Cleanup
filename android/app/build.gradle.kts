@@ -127,6 +127,7 @@ dependencies {
     // WorkManager
     implementation(libs.work.runtime)
     implementation(libs.hilt.work)
+    ksp(libs.androidx.hilt.compiler)
 
     // Google Play Billing
     implementation(libs.billing)

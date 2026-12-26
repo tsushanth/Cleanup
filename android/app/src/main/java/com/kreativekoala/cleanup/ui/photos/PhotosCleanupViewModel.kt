@@ -10,6 +10,7 @@ import com.kreativekoala.cleanup.data.model.DuplicateGroup
 import com.kreativekoala.cleanup.data.model.PhotoAsset
 import com.kreativekoala.cleanup.data.model.SimilarPhotoGroup
 import com.kreativekoala.cleanup.domain.service.MediaAccessHelper
+import com.kreativekoala.cleanup.domain.service.PermissionHelper
 import com.kreativekoala.cleanup.domain.service.PhotoAnalysisService
 import com.kreativekoala.cleanup.domain.service.ScanResultsCache
 import com.kreativekoala.cleanup.util.ByteFormatter
@@ -27,7 +28,8 @@ class PhotosCleanupViewModel @Inject constructor(
     private val photoAnalysisService: PhotoAnalysisService,
     private val mediaAccessHelper: MediaAccessHelper,
     private val paywallCoordinator: PaywallCoordinator,
-    private val scanResultsCache: ScanResultsCache
+    private val scanResultsCache: ScanResultsCache,
+    private val permissionHelper: PermissionHelper
 ) : ViewModel() {
 
     data class UiState(
@@ -94,12 +96,27 @@ class PhotosCleanupViewModel @Inject constructor(
                     screenshots = cachedScreenshots.items
                 )
             }
+        } else if (permissionHelper.hasMediaPermission()) {
+            // Opened before the Home scan finished (e.g. from the monthly cleanup notice on a cold start): with media
+            // permission, scan here instead of showing the folder/photo picker.
+            _uiState.update { it.copy(hasMediaAccess = true) }
+            loadFromMediaStore()
         } else if (mediaAccessHelper.hasFolderAccess()) {
             val uri = mediaAccessHelper.getSavedFolderUri()
             if (uri != null) {
                 _uiState.update { it.copy(hasMediaAccess = true) }
                 loadFromFolder(uri)
             }
+        }
+    }
+
+    private fun loadFromMediaStore() {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isScanning = true, scanProgress = 0f) }
+            val photos = mediaAccessHelper.loadAllPhotosFromMediaStore()
+            loadedPhotos = photos
+            _uiState.update { it.copy(photoCount = photos.size, scanProgress = 0.2f) }
+            runAnalysis(photos)
         }
     }
 
