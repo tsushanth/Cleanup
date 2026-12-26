@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_cleanup_offer_title">हर महीने सफ़ाई का रिमाइंडर पाएं?</string>
+    <string name="notif_cleanup_offer_body">महीने में ज़्यादा से ज़्यादा एक बार, सिर्फ़ तब जब देखने के लिए नए स्क्रीनशॉट या डुप्लिकेट हों।</string>
+    <string name="notif_offer_turn_on">चालू करें</string>
+    <string name="notif_offer_not_now">अभी नहीं</string>
+    <plurals name="notif_cleanup_title">
+        <item quantity="one">देखने के लिए %1$d नई फ़ोटो</item>
+        <item quantity="other">देखने के लिए %1$d नई फ़ोटो</item>
+    </plurals>
+    <string name="notif_cleanup_body">पिछली सफ़ाई के बाद से %1$s के स्क्रीनशॉट और डुप्लिकेट।</string>
+    <string name="notif_cleanup_setting">मासिक सफ़ाई रिमाइंडर</string>
+</resources>

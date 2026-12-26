@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_cleanup_offer_title">Maandelijkse opruimherinnering ontvangen?</string>
+    <string name="notif_cleanup_offer_body">Hooguit één keer per maand, alleen als er nieuwe screenshots of duplicaten zijn om te bekijken.</string>
+    <string name="notif_offer_turn_on">Inschakelen</string>
+    <string name="notif_offer_not_now">Niet nu</string>
+    <plurals name="notif_cleanup_title">
+        <item quantity="one">%1$d nieuwe foto om te bekijken</item>
+        <item quantity="other">%1$d nieuwe foto\'s om te bekijken</item>
+    </plurals>
+    <string name="notif_cleanup_body">%1$s aan screenshots en duplicaten sinds je laatste opruimbeurt.</string>
+    <string name="notif_cleanup_setting">Maandelijkse opruimherinnering</string>
+</resources>

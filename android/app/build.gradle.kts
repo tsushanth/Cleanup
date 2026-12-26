@@ -14,8 +14,8 @@ android {
         applicationId = "com.kreativekoala.smartspace"
         minSdk = 26
         targetSdk = 36
-        versionCode = 26
-        versionName = "1.1.17"
+        versionCode = 27
+        versionName = "1.1.18"
         // Exit and check-in questions (feedback/ExitFeedback.kt): the per-app key for the lifecycle server. Blank = nothing is sent.
         // Release: ORG_GRADLE_PROJECT_exitFeedbackKey="$(security find-generic-password -s LIFECYCLE_KEY_SMARTSPACE -a app-lifecycle -w)"
         buildConfigField("String", "EXIT_FEEDBACK_KEY", "\"${(project.findProperty("exitFeedbackKey") as String?) ?: ""}\"")
@@ -40,6 +40,10 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Phone tests: -PAPP_ID_SUFFIX=.prtest installs next to the store app instead of over it.
+            providers.gradleProperty("APP_ID_SUFFIX").orNull?.let { applicationIdSuffix = it }
+        }
         release {
             isMinifyEnabled = false
             isShrinkResources = false
@@ -123,6 +127,7 @@ dependencies {
     // WorkManager
     implementation(libs.work.runtime)
     implementation(libs.hilt.work)
+    ksp(libs.androidx.hilt.compiler)
 
     // Google Play Billing
     implementation(libs.billing)

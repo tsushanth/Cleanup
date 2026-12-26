@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_cleanup_offer_title">Dapatkan pengingat pembersihan bulanan?</string>
+    <string name="notif_cleanup_offer_body">Paling banyak sebulan sekali, hanya jika ada screenshot atau duplikat baru untuk ditinjau.</string>
+    <string name="notif_offer_turn_on">Aktifkan</string>
+    <string name="notif_offer_not_now">Nanti saja</string>
+    <plurals name="notif_cleanup_title">
+        <item quantity="other">%1$d foto baru untuk ditinjau</item>
+    </plurals>
+    <string name="notif_cleanup_body">%1$s screenshot dan duplikat sejak pembersihan terakhir Anda.</string>
+    <string name="notif_cleanup_setting">Pengingat pembersihan bulanan</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_cleanup_offer_title">Нагадувати про очищення щомісяця?</string>
+    <string name="notif_cleanup_offer_body">Не частіше ніж раз на місяць і лише тоді, коли є нові знімки екрана чи дублікати.</string>
+    <string name="notif_offer_turn_on">Увімкнути</string>
+    <string name="notif_offer_not_now">Не зараз</string>
+    <plurals name="notif_cleanup_title">
+        <item quantity="one">%1$d нове фото для перегляду</item>
+        <item quantity="few">%1$d нові фото для перегляду</item>
+        <item quantity="many">%1$d нових фото для перегляду</item>
+        <item quantity="other">%1$d нового фото для перегляду</item>
+    </plurals>
+    <string name="notif_cleanup_body">%1$s знімків екрана й дублікатів з часу останнього очищення.</string>
+    <string name="notif_cleanup_setting">Щомісячне нагадування про очищення</string>
+</resources>

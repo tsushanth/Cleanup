@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_cleanup_offer_title">Chcete měsíční připomínku úklidu?</string>
+    <string name="notif_cleanup_offer_body">Nejvýše jednou měsíčně a jen tehdy, když budou ke kontrole nové snímky obrazovky nebo duplicity.</string>
+    <string name="notif_offer_turn_on">Zapnout</string>
+    <string name="notif_offer_not_now">Teď ne</string>
+    <plurals name="notif_cleanup_title">
+        <item quantity="one">%1$d nová fotka ke kontrole</item>
+        <item quantity="few">%1$d nové fotky ke kontrole</item>
+        <item quantity="many">%1$d nové fotky ke kontrole</item>
+        <item quantity="other">%1$d nových fotek ke kontrole</item>
+    </plurals>
+    <string name="notif_cleanup_body">%1$s ve snímcích obrazovky a duplicitách od posledního úklidu.</string>
+    <string name="notif_cleanup_setting">Měsíční připomínka úklidu</string>
+</resources>

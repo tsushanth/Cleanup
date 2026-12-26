@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_cleanup_offer_title">毎月のクリーンアップ通知を受け取りますか？</string>
+    <string name="notif_cleanup_offer_body">新しいスクリーンショットや重複がある場合のみ、最大で月1回お知らせします。</string>
+    <string name="notif_offer_turn_on">オンにする</string>
+    <string name="notif_offer_not_now">後で</string>
+    <plurals name="notif_cleanup_title">
+        <item quantity="other">確認待ちの新しい写真が%1$d枚あります</item>
+    </plurals>
+    <string name="notif_cleanup_body">前回のクリーンアップ以降、スクリーンショットと重複が%1$sあります。</string>
+    <string name="notif_cleanup_setting">毎月のクリーンアップ通知</string>
+</resources>

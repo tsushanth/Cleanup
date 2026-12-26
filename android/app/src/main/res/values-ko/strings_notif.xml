@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_cleanup_offer_title">월간 정리 알림을 받으시겠어요?</string>
+    <string name="notif_cleanup_offer_body">검토할 새 스크린샷이나 중복 항목이 있을 때만 최대 한 달에 한 번 알려 드려요.</string>
+    <string name="notif_offer_turn_on">켜기</string>
+    <string name="notif_offer_not_now">나중에</string>
+    <plurals name="notif_cleanup_title">
+        <item quantity="other">검토할 새 사진 %1$d장</item>
+    </plurals>
+    <string name="notif_cleanup_body">마지막 정리 이후 스크린샷과 중복 항목 %1$s</string>
+    <string name="notif_cleanup_setting">월간 정리 알림</string>
+</resources>

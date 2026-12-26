@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_cleanup_offer_title">Aylık temizlik hatırlatıcısı alınsın mı?</string>
+    <string name="notif_cleanup_offer_body">Ayda en fazla bir kez, yalnızca incelenecek yeni ekran görüntüleri veya kopyalar olduğunda.</string>
+    <string name="notif_offer_turn_on">Aç</string>
+    <string name="notif_offer_not_now">Şimdi değil</string>
+    <plurals name="notif_cleanup_title">
+        <item quantity="one">İncelenecek %1$d yeni fotoğraf</item>
+        <item quantity="other">İncelenecek %1$d yeni fotoğraf</item>
+    </plurals>
+    <string name="notif_cleanup_body">Son temizliğinizden bu yana %1$s ekran görüntüsü ve kopya.</string>
+    <string name="notif_cleanup_setting">Aylık temizlik hatırlatıcısı</string>
+</resources>

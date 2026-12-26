@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_cleanup_offer_title">要接收每月清理提醒吗？</string>
+    <string name="notif_cleanup_offer_body">每月最多一次，仅在有新的截图或重复照片需要查看时提醒。</string>
+    <string name="notif_offer_turn_on">开启</string>
+    <string name="notif_offer_not_now">暂不</string>
+    <plurals name="notif_cleanup_title">
+        <item quantity="other">%1$d 张新照片待查看</item>
+    </plurals>
+    <string name="notif_cleanup_body">自上次清理以来，新增 %1$s 的截图和重复照片。</string>
+    <string name="notif_cleanup_setting">每月清理提醒</string>
+</resources>

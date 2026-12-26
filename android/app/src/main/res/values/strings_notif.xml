@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Monthly cleanup reminder. Wording proposed 2026-12-25, awaiting owner OK. -->
+    <string name="notif_cleanup_offer_title">Get a monthly cleanup reminder?</string>
+    <string name="notif_cleanup_offer_body">At most once a month, only when there are new screenshots or duplicates to review.</string>
+    <string name="notif_offer_turn_on">Turn on</string>
+    <string name="notif_offer_not_now">Not now</string>
+    <!-- %1$d = number of new screenshots and duplicates -->
+    <plurals name="notif_cleanup_title">
+        <item quantity="one">%1$d new photo to review</item>
+        <item quantity="other">%1$d new photos to review</item>
+    </plurals>
+    <!-- %1$s = total size, e.g. 240 MB -->
+    <string name="notif_cleanup_body">%1$s of screenshots and duplicates since your last cleanup.</string>
+    <!-- Settings switch label and notification channel name. -->
+    <string name="notif_cleanup_setting">Monthly cleanup reminder</string>
+</resources>

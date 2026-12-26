@@ -39,6 +39,8 @@ import kotlinx.coroutines.delay
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
+    /** Photos tab to open after a tap on the monthly cleanup notice; CleanupApp navigates and clears it. */
+    private val pendingPhotosTab = mutableStateOf<Int?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
@@ -49,12 +51,31 @@ class MainActivity : AppCompatActivity() {
         // "What kept you away?" after 14+ days away (asked once, dismissible).
         if (savedInstanceState == null) com.kreativekoala.cleanup.feedback.ExitFeedback.onColdStart(this)
 
+        com.kreativekoala.cleanup.notify.MonthlyCleanup.ensureScheduled(this)
+        if (savedInstanceState == null) handleNotifIntent(intent)
+
         setContent {
             CleanupTheme {
-                CleanupApp()
+                CleanupApp(pendingPhotosTab = pendingPhotosTab.value, onPhotosTabOpened = { pendingPhotosTab.value = null })
                 AskForReviewAfterCleanup()
                 com.kreativekoala.cleanup.feedback.ExitFeedbackHost()
             }
+        }
+    }
+
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleNotifIntent(intent)
+    }
+
+    private fun handleNotifIntent(intent: android.content.Intent?) {
+        com.kreativekoala.cleanup.notify.MonthlyCleanup.consumeLaunch(intent)?.let { pendingPhotosTab.value = it }
+        // Debug builds only (phone tests): `adb shell am start -n <pkg>/com.kreativekoala.cleanup.MainActivity --ez debug_cleanup_notice true`
+        // runs one reminder check in ~15 s with the weekend/30-day gaps skipped and a 1-item threshold over the last 90 days.
+        if (BuildConfig.DEBUG && intent?.getBooleanExtra("debug_cleanup_notice", false) == true) {
+            intent.removeExtra("debug_cleanup_notice")
+            com.kreativekoala.cleanup.notify.MonthlyCleanup.runDebugCheck(this)
         }
     }
 
@@ -70,7 +91,7 @@ class MainActivity : AppCompatActivity() {
 }
 
 @Composable
-private fun CleanupApp() {
+private fun CleanupApp(pendingPhotosTab: Int? = null, onPhotosTabOpened: () -> Unit = {}) {
     val navController = rememberNavController()
 
     // Check onboarding status from preferences
@@ -87,6 +108,14 @@ private fun CleanupApp() {
 
     val bottomNavRoutes = BottomNavItem.entries.map { it.screen.route }
     val showBottomBar = currentRoute in bottomNavRoutes
+
+    // A tap on the monthly cleanup notice: open the Photos cleanup on the tab with most to review (after onboarding only).
+    LaunchedEffect(pendingPhotosTab, navBackStackEntry != null) {
+        if (pendingPhotosTab != null && navBackStackEntry != null && hasCompletedOnboarding) {
+            navController.navigate("photos?tab=$pendingPhotosTab") { launchSingleTop = true }
+            onPhotosTabOpened()
+        }
+    }
 
     // "Update available / What's new" card: Home only, never onboarding, paywall or a cleanup in progress.
     val whatsNewActivity = LocalContext.current as? Activity
@@ -147,6 +176,8 @@ private fun AskForReviewAfterCleanup() {
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             delay(1_500)
             if (CleanupMoments.consume()) {
+                // Monthly cleanup reminder: "since your last cleanup" starts now, and the one-time offer can show on Home.
+                activity?.let { com.kreativekoala.cleanup.notify.MonthlyCleanup.onCleanupFinished(it) }
                 RatingKit.trackAction(activity)
                 // Same success for "Enjoying SmartSpace?"; offered on the result right after the review ask had its turn.
                 EnjoyPrompt.recordSuccess(activity)

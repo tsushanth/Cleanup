@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation of values/strings_notif.xml) -->
+    <string name="notif_cleanup_offer_title">Haluatko kuukausittaisen siivousmuistutuksen?</string>
+    <string name="notif_cleanup_offer_body">Enintään kerran kuukaudessa ja vain, kun tarkistettavana on uusia kuvakaappauksia tai kaksoiskappaleita.</string>
+    <string name="notif_offer_turn_on">Ota käyttöön</string>
+    <string name="notif_offer_not_now">Ei nyt</string>
+    <plurals name="notif_cleanup_title">
+        <item quantity="one">%1$d uusi kuva tarkistettavana</item>
+        <item quantity="other">%1$d uutta kuvaa tarkistettavana</item>
+    </plurals>
+    <string name="notif_cleanup_body">%1$s kuvakaappauksia ja kaksoiskappaleita edellisen siivouksen jälkeen.</string>
+    <string name="notif_cleanup_setting">Kuukausittainen siivousmuistutus</string>
+</resources>
