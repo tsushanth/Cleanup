@@ -19,6 +19,7 @@ object CleanupMoments {
      */
     fun report(removed: Int) {
         if (removed > 0) _pending.value = true
+        if (removed > 0) com.kreativekoala.cleanup.feedback.Activation.coreDone()
     }
 
     /** The cleanup the user asked for failed outright (the system refused it), so RatingKit stays quiet for a while. */
